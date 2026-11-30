@@ -68,16 +68,26 @@
       border-right: 1px solid var(--color-border);
     }
 
+    /* THEME RESPONSIVE BRANDING */
+
     .logo {
-      display: block;
-      width: 180px;
-      margin-bottom: var(--space-6);
+    display: block;
+    width: 180px;
+    max-width: 100%;
+    height: auto;
+    margin-bottom: var(--space-6);
     }
 
-    [data-theme="dark"] .logo {
-      background: var(--neutral-50);
-      padding: var(--space-2);
-      border-radius: var(--radius-sm);
+    .logo-dark {
+    display: none;
+    }
+
+    [data-theme="dark"] .logo-light {
+    display: none;
+    }
+
+    [data-theme="dark"] .logo-dark {
+    display: block;
     }
 
     .system-name {
@@ -121,12 +131,12 @@
     }
 
     .toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: var(--space-4);
-      margin-bottom: var(--space-12);
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    margin-bottom: var(--space-8);
     }
 
     .eyebrow {
@@ -393,6 +403,35 @@
     .back-to-showcase:hover {
     text-decoration: underline;
     }
+
+    /* PLAYGROUND THEME CONSISTENCY */
+
+    .playground-preview {
+    color: var(--color-text);
+    }
+
+    .playground-preview .kc-card__title,
+    .playground-preview .kc-label {
+    color: var(--color-text);
+    }
+
+    .playground-preview .kc-card__description {
+    color: var(--color-text-secondary);
+    }
+
+    .playground-preview .kc-badge {
+    align-self: flex-start;
+    width: fit-content;
+    }
+
+    .playground-preview .kc-button--secondary {
+    color: var(--color-text);
+    border-color: var(--color-input-border);
+    }
+
+    [data-theme="dark"] .playground-preview {
+    color-scheme: dark;
+    }
   </style>
 </head>
 
@@ -410,68 +449,64 @@
 
       <a href="../">
         <img
-          src="../images/KC-Logo-1380x400.png"
-          alt="Kimber Capuchino"
-          class="logo">
-      </a>
+            src="../images/KC-Logo-1380x400.png"
+            alt="Kimber Capuchino"
+            class="logo logo-light">
 
-      <a href="../index.html" class="back-to-showcase">
-        &larr; Back to showcase
+        <img
+            src="../images/KC-Logo-1380x400-dark.png"
+            alt="Kimber Capuchino"
+            class="logo logo-dark">
         </a>
+
+      <a href="../index.html" class="back-to-showcase back-link">
+      Back to showcase
+      </a>
 
         <div class="system-name">Design System</div>
         <div class="version">Version 1.0.0 · Prototype</div>
 
       <nav aria-label="Documentation navigation">
 
-        <div>
-        <div class="nav-heading">Resources</div>
-        <a href="#accessibility">Accessibility</a>
-        <a href="tokens.json" download>Download JSON</a>
-        <a href="tokens.css" download>Download CSS</a>
-        
-        <a href="https://github.com/kcapuchino/web-development-showcase/tree/main/design-system"
-            class="external-link">
-            Source code
-        </a>
+  <div>
+    <div class="nav-heading">Getting started</div>
+    <a href="#overview">Overview</a>
+    <a href="#architecture">Architecture</a>
+    <a href="#playground">Token playground</a>
+  </div>
 
-        <a href="../" class="back-link">
-            Technical showcase
-        </a>
+  <div>
+    <div class="nav-heading">Foundations</div>
+    <a href="#colors">Color</a>
+    <a href="#typography">Typography</a>
+    <a href="#spacing">Spacing</a>
+  </div>
 
-        </div>
+  <div>
+    <div class="nav-heading">Components</div>
+    <a href="#buttons">Buttons</a>
+    <a href="#cards">Cards</a>
+    <a href="#forms">Form elements</a>
+    <a href="#feedback">Feedback</a>
+    <a href="#accordions">Accordions</a>
+    <a href="#tabs">Tabs</a>
+    <a href="#data">Data display</a>
+    <a href="#states">Interface states</a>
+  </div>
 
-        <div>
-          <div class="nav-heading">Foundations</div>
-          <a href="#colors">Color</a>
-          <a href="#typography">Typography</a>
-          <a href="#spacing">Spacing</a>
-        </div>
+  <div>
+    <div class="nav-heading">Resources</div>
+    <a href="#accessibility">Accessibility</a>
+    <a href="tokens.json" download>Download JSON</a>
+    <a href="tokens.css" download>Download CSS</a>
 
-        <div>
-          <div class="nav-heading">Components</div>
-          <a href="#buttons">Buttons</a>
-          <a href="#cards">Cards</a>
-          <a href="#forms">Form elements</a>
-          <a href="#feedback">Feedback</a>
-          <a href="#accordions">Accordions</a>
-          <a href="#tabs">Tabs</a>
-          <a href="#data">Data display</a>
-          <a href="#states">Interface states</a>
-        </div>
+    <a href="https://github.com/kcapuchino/web-development-showcase/tree/main/design-system"
+       class="external-link">
+      Source code
+    </a>
+  </div>
 
-        <div>
-          <div class="nav-heading">Resources</div>
-          <a href="#accessibility">Accessibility</a>
-          <a href="tokens.json" download>Download JSON</a>
-          <a href="tokens.css" download>Download CSS</a>
-          <a href="https://github.com/kcapuchino/web-development-showcase/tree/main/design-system">
-            Source code
-          </a>
-          <a href="../">Technical showcase</a>
-        </div>
-
-      </nav>
+</nav>
 
     </aside>
 
@@ -479,11 +514,7 @@
 
     <main id="main" class="docs-main" tabindex="-1">
 
-      <div class="toolbar">
-
-        <span class="eyebrow">
-          KC / Digital Experience
-        </span>
+      
 
         <button
           class="kc-button kc-button--secondary"
@@ -1630,36 +1661,7 @@
 
       preview.style.setProperty("--space-6", spacing);
 
-      // Preserve contrast in the dark-theme preview.
-      preview.style.setProperty(
-        "--color-background", "#f3f1e9"
-      );
-
-      preview.style.setProperty(
-        "--color-surface", "#ffffff"
-      );
-
-      preview.style.setProperty(
-        "--color-text", "#202720"
-      );
-
-      preview.style.setProperty(
-        "--color-text-secondary", "#40453e"
-      );
-
-      preview.style.setProperty(
-        "--color-surface-muted", "#dfe5d8"
-      );
-
-      preview.style.setProperty(
-        "--color-input-border", "#73776f"
-      );
-
-      preview.style.setProperty(
-        "--color-focus", primaryColor
-      );
-
-      preview.style.setProperty("color-scheme", "light");
+      
 
       radiusValue.textContent = `${radius.value}px`;
 
