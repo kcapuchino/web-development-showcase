@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accessible Accordion</title>
+
+  <style>
+    :root {
+      --background: #f3f1e9;
+      --text: #202720;
+      --accent: #536344;
+      --border: #c5cbbd;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 48px 24px;
+      font-family: Arial, sans-serif;
+      background: var(--background);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    main {
+      max-width: 800px;
+      margin: auto;
+    }
+
+    h1 {
+      font-size: clamp(32px, 5vw, 48px);
+      line-height: 1.1;
+      letter-spacing: -0.04em;
+    }
+
+    details {
+      border-bottom: 1px solid var(--border);
+    }
+
+    summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 24px 16px;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary:hover {
+      background: #e4e8df;
+    }
+
+    summary:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: -3px;
+    }
+
+    .indicator {
+      flex-shrink: 0;
+      font-size: 24px;
+      color: var(--accent);
+    }
+
+    details[open] .indicator {
+      transform: rotate(45deg);
+    }
+
+    .accordion-content {
+      padding: 0 16px 24px;
+      max-width: 70ch;
+    }
+
+    .accordion-content p {
+      margin: 0;
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <h1>Designing for everyone.</h1>
+
+    <p>
+      Explore the principles behind accessible
+      and inclusive digital experiences.
+    </p>
+
+    <details>
+      <summary>
+        What is digital accessibility?
+        <span class="indicator" aria-hidden="true">+</span>
+      </summary>
+
+      <div class="accordion-content">
+        <p>
+          Digital accessibility ensures that people
+          with disabilities can perceive, understand,
+          navigate, and interact with digital experiences.
+        </p>
+      </div>
+    </details>
+
+    <details>
+      <summary>
+        Why does keyboard navigation matter?
+        <span class="indicator" aria-hidden="true">+</span>
+      </summary>
+
+      <div class="accordion-content">
+        <p>
+          Keyboard navigation allows people to interact
+          with websites without relying on a mouse.
+          Interactive elements should be reachable
+          and have visible focus indicators.
+        </p>
+      </div>
+    </details>
+
+    <details>
+      <summary>
+        Why use semantic HTML?
+        <span class="indicator" aria-hidden="true">+</span>
+      </summary>
+
+      <div class="accordion-content">
+        <p>
+          Semantic HTML communicates structure and
+          meaning to browsers and assistive technologies,
+          while reducing the need for custom scripting.
+        </p>
+      </div>
+    </details>
+  </main>
+</body>
+</html>
