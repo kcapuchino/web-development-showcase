@@ -29,3 +29,68 @@
 .showcase-nav span {
   color: #536344;
 }
+
+/* SHARED DEMO HEADER */
+
+.demo-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto 40px;
+  padding: 24px 0;
+  border-bottom: 1px solid #c5cbbd;
+}
+
+.brand-logo {
+  display: block;
+  width: 220px;
+  max-width: 100%;
+  height: auto;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.main-nav a {
+  color: #536344;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.main-nav a:hover {
+  text-decoration: underline;
+}
+
+.main-nav a:focus-visible,
+.brand:focus-visible {
+  outline: 3px solid #536344;
+  outline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+
+  .demo-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .brand-logo {
+    width: 180px;
+  }
+
+  .main-nav {
+    gap: 18px;
+  }
+
+}
