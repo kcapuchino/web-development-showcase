@@ -1,0 +1,125 @@
+---
+interface Props {
+  title: string;
+  category: string;
+  description: string;
+  image: string;
+  imageAlt: string;
+  href: string;
+}
+
+const {
+  title,
+  category,
+  description,
+  image,
+  imageAlt,
+  href
+} = Astro.props;
+---
+
+<article class="project-card">
+  <a href={href} class="project-link">
+
+    <div class="project-image">
+      <img
+        src={image}
+        alt={imageAlt}
+        loading="lazy"
+        decoding="async"
+        width="800"
+        height="500"
+      />
+    </div>
+
+    <div class="project-content">
+      <span class="category">{category}</span>
+
+      <h2>{title}</h2>
+
+      <p>{description}</p>
+
+      <span class="project-cta">
+        Explore project <span aria-hidden="true">↗</span>
+      </span>
+    </div>
+
+  </a>
+</article>
+
+<style>
+  .project-card {
+    background: #f3f1e9;
+    border: 1px solid #d5dacb;
+    overflow: hidden;
+  }
+
+  .project-link {
+    display: block;
+    height: 100%;
+    color: #202720;
+    text-decoration: none;
+  }
+
+  .project-image {
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+  }
+
+  .project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+
+  .project-content {
+    padding: clamp(20px, 3vw, 32px);
+  }
+
+  .category {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #536344;
+  }
+
+  h2 {
+    font-size: clamp(24px, 3vw, 36px);
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+    margin: 16px 0;
+  }
+
+  p {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  .project-cta {
+    display: inline-block;
+    margin-top: 16px;
+    font-weight: 600;
+  }
+
+  .project-link:hover img {
+    transform: scale(1.04);
+  }
+
+  .project-link:focus-visible {
+    outline: 3px solid #536344;
+    outline-offset: -4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .project-image img {
+      transition: none;
+    }
+
+    .project-link:hover img {
+      transform: none;
+    }
+  }
+</style>
