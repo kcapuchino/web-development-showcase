@@ -4,12 +4,47 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
 
   <title>Technical Showcase | Kimber Capuchino</title>
 
   <meta name="description" content="Explore reusable components, interactive demonstrations, and experiments in design, web development, and digital innovation.">
 
-  <style>
+  <!-- SOCIAL SHARING -->
+
+    <meta property="og:type" content="website">
+
+    <meta property="og:title"
+    content="Technical Showcase | Kimber Capuchino">
+
+    <meta property="og:description"
+    content="Exploring the intersection of design, technology, accessibility and digital innovation through interactive demonstrations and reusable components.">
+
+    <meta property="og:url"
+    content="https://kcapuchino.github.io/web-development-showcase/">
+
+    <meta property="og:image"
+    content="https://kimbercapuchino.com/images/social-share.jpg">
+
+    <meta property="og:site_name"
+    content="Kimber Capuchino">
+
+    <meta name="twitter:card"
+    content="summary_large_image">
+
+    <meta name="twitter:title"
+    content="Technical Showcase | Kimber Capuchino">
+
+    <meta name="twitter:description"
+    content="Beyond the design. Exploring through code.">
+
+    <meta name="twitter:image"
+    content="https://kimbercapuchino.com/images/social-share.jpg">
+
+    <link rel="canonical"
+    href="https://kcapuchino.github.io/web-development-showcase/">
+    
+    <style>
     :root {
       --background: #f3f1e9;
       --text: #202720;
@@ -220,28 +255,91 @@
             width: 180px;
         }
         }
+        /* MAIN NAVIGATION */
+
+        .main-nav {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 24px;
+        }
+
+        .main-nav a {
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+        color: var(--accent);
+        }
+
+        .main-nav a:hover {
+        text-decoration: underline;
+        }
+
+        .main-nav a[aria-current="page"] {
+        color: var(--text);
+        border-bottom: 1px solid var(--accent);
+        }
+
+        /* MOBILE NAVIGATION */
+
+        @media (max-width: 600px) {
+
+        header {
+            align-items: flex-start;
+            flex-direction: column;
+            gap: 20px;
+            padding: 20px 0;
+        }
+
+        .main-nav {
+            width: 100%;
+            gap: 12px 18px;
+        }
+
+        .main-nav a {
+            font-size: 12px;
+            padding: 6px 0;
+        }
+
+        }
   </style>
-</head>
+    </head>
 
-<body>
-  <div class="container">
+    <body>
+    <div class="container">
 
-    <header>
-      <a href="./" class="brand">
-  <img
-    src="images/KC-Logo-1380x400.png"
-    alt="Kimber Capuchino"
-    width="1380"
-    height="400"
-    class="brand-logo"
-  >
-</a>
+        <header>
 
-      <nav aria-label="Main navigation">
-        <a href="https://kimbercapuchino.com/">
-          Professional portfolio
+    <a href="./" class="brand">
+        <img
+        src="images/KC-Logo-1380x400.png"
+        alt="Kimber Capuchino"
+        width="1380"
+        height="400"
+        class="brand-logo"
+        >
+    </a>
+
+    <nav class="main-nav" aria-label="Main navigation">
+
+        <a href="./" aria-current="page">
+        Showcase
         </a>
-      </nav>
+
+        <a href="https://kimbercapuchino.com/">
+        Portfolio ↗
+        </a>
+
+        <a href="https://github.com/kcapuchino">
+        GitHub ↗
+        </a>
+
+        <a href="https://www.linkedin.com/in/kimber-capuchino">
+        LinkedIn ↗
+        </a>
+
+    </nav>
+
     </header>
 
     <main>
@@ -306,16 +404,28 @@
     </main>
 
     <footer>
-      <span>Kimber Capuchino · Technical Showcase</span>
 
-      <a href="https://github.com/kcapuchino">
-        GitHub
-      </a>
+  <span>Kimber Capuchino · Technical Showcase</span>
 
-      <a href="https://kimbercapuchino.com/">
-        Portfolio
-      </a>
-    </footer>
+  <nav class="main-nav" aria-label="Footer navigation">
+
+    <a href="./">Showcase</a>
+
+    <a href="https://kimbercapuchino.com/">
+      Portfolio ↗
+    </a>
+
+    <a href="https://github.com/kcapuchino">
+      GitHub ↗
+    </a>
+
+    <a href="https://www.linkedin.com/in/kimber-capuchino">
+      LinkedIn ↗
+    </a>
+
+  </nav>
+
+</footer>
 
   </div>
 
