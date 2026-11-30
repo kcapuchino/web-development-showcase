@@ -191,6 +191,23 @@
       font-weight: 600;
     }
 
+    .project-links a::after {
+        content: "";
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        margin-left: 6px;
+        border-top: 1.5px solid currentColor;
+        border-right: 1.5px solid currentColor;
+        background: linear-gradient(
+            135deg,
+            transparent 43%,
+            currentColor 44%,
+            currentColor 56%,
+            transparent 57%
+        );
+        }
+
     .about {
       margin-top: 64px;
       padding: 32px 0;
@@ -524,7 +541,7 @@
       if (project.demo) {
         const demo = document.createElement("a");
         demo.href = project.demo;
-        demo.textContent = "Live demo \u2197";
+        demo.textContent = "Live demo";
         demo.setAttribute(
           "aria-label",
           `Live demo: ${project.title}`
@@ -534,7 +551,7 @@
 
       const source = document.createElement("a");
       source.href = `${repository}/tree/main/${project.folder}`;
-      source.textContent = "View source \u2197";
+      source.textContent = "View source";
       source.setAttribute(
         "aria-label",
         `View source: ${project.title}`
