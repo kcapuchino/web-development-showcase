@@ -1,0 +1,265 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Website Audit Dashboard</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 40px 24px;
+      background: #f3f1e9;
+      color: #202720;
+      font-family: Arial, sans-serif;
+    }
+
+    main {
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    h1 {
+      font-size: clamp(32px, 5vw, 48px);
+      letter-spacing: -0.04em;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin: 32px 0;
+    }
+
+    .field {
+      flex: 1 1 220px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #a4ad9b;
+      border-radius: 6px;
+      background: white;
+      color: #202720;
+      font: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid #536344;
+      outline-offset: 3px;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 16px;
+      border-bottom: 1px solid #d5dacb;
+    }
+
+    th {
+      background: #202720;
+      color: white;
+    }
+
+    .status {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .working {
+      background: #e2eadc;
+      color: #35532c;
+    }
+
+    .broken {
+      background: #f5dfdf;
+      color: #922e2e;
+    }
+
+    .review {
+      background: #f5e9ce;
+      color: #79551a;
+    }
+
+    #result-count {
+      font-size: 14px;
+      color: #536344;
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <h1>Website Audit</h1>
+    <p>Explore and filter sample website quality findings.</p>
+
+    <div class="filters">
+      <div class="field">
+        <label for="search">Search pages</label>
+        <input
+          type="search"
+          id="search"
+          placeholder="Search by page or finding..."
+        >
+      </div>
+
+      <div class="field">
+        <label for="status-filter">Status</label>
+        <select id="status-filter">
+          <option value="all">All statuses</option>
+          <option value="working">Working</option>
+          <option value="broken">Broken</option>
+          <option value="review">Needs review</option>
+        </select>
+      </div>
+    </div>
+
+    <p id="result-count" role="status"></p>
+
+    <div class="table-wrapper">
+      <table aria-label="Website audit findings">
+        <thead>
+          <tr>
+            <th scope="col">Page</th>
+            <th scope="col">Finding</th>
+            <th scope="col">Status</th>
+          </tr>
+        </thead>
+
+        <tbody id="results"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <script>
+    // Sample audit data
+    const findings = [
+      {
+        page: "Homepage",
+        finding: "Navigation links",
+        status: "working"
+      },
+      {
+        page: "About",
+        finding: "Missing image alt text",
+        status: "review"
+      },
+      {
+        page: "Resources",
+        finding: "Broken external link",
+        status: "broken"
+      },
+      {
+        page: "Contact",
+        finding: "Form labels",
+        status: "working"
+      },
+      {
+        page: "Services",
+        finding: "Color contrast",
+        status: "review"
+      },
+      {
+        page: "News",
+        finding: "Broken document link",
+        status: "broken"
+      }
+    ];
+
+    const labels = {
+      working: "Working",
+      broken: "Broken",
+      review: "Needs review"
+    };
+
+    const search = document.getElementById("search");
+    const filter = document.getElementById("status-filter");
+    const results = document.getElementById("results");
+    const count = document.getElementById("result-count");
+
+    function renderResults() {
+      const query = search.value.toLowerCase().trim();
+      const selectedStatus = filter.value;
+
+      const filtered = findings.filter(item => {
+        const matchesSearch =
+          `${item.page} ${item.finding}`
+            .toLowerCase()
+            .includes(query);
+
+        const matchesStatus =
+          selectedStatus === "all" ||
+          item.status === selectedStatus;
+
+        return matchesSearch && matchesStatus;
+      });
+
+      results.replaceChildren();
+
+      filtered.forEach(item => {
+        const row = document.createElement("tr");
+
+        const page = document.createElement("td");
+        page.textContent = item.page;
+
+        const finding = document.createElement("td");
+        finding.textContent = item.finding;
+
+        const status = document.createElement("td");
+        const badge = document.createElement("span");
+
+        badge.className = `status ${item.status}`;
+        badge.textContent = labels[item.status];
+
+        status.appendChild(badge);
+        row.append(page, finding, status);
+        results.appendChild(row);
+      });
+
+      if (filtered.length === 0) {
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+
+        cell.colSpan = 3;
+        cell.textContent = "No matching findings.";
+
+        row.appendChild(cell);
+        results.appendChild(row);
+      }
+
+      count.textContent =
+        `Showing ${filtered.length} of ${findings.length} findings`;
+    }
+
+    search.addEventListener("input", renderResults);
+    filter.addEventListener("change", renderResults);
+
+    renderResults();
+  </script>
+</body>
+</html>
