@@ -1,0 +1,624 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+  <title>API Integration Lab | Kimber Capuchino</title>
+
+  <meta name="description"
+    content="A live GitHub REST API integration demonstrating asynchronous JavaScript, data transformation, caching and dynamic interface rendering.">
+
+  <link rel="icon" type="image/png"
+    href="../favicon.png">
+
+  <link rel="stylesheet" href="../showcase-nav.css">
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- SOCIAL SHARING -->
+
+  <meta property="og:type" content="website">
+
+  <meta property="og:title"
+    content="API Integration Lab | Kimber Capuchino">
+
+  <meta property="og:description"
+    content="Exploring REST APIs, asynchronous programming and interactive data visualization.">
+
+  <meta property="og:image"
+    content="https://kimbercapuchino.com/images/social-share.jpg">
+
+  <meta property="og:url"
+    content="https://kcapuchino.github.io/web-development-showcase/api-integration/">
+
+  <meta name="twitter:card"
+    content="summary_large_image">
+
+  <meta name="twitter:title"
+    content="API Integration Lab | Kimber Capuchino">
+
+  <meta name="twitter:image"
+    content="https://kimbercapuchino.com/images/social-share.jpg">
+
+  <link rel="canonical"
+    href="https://kcapuchino.github.io/web-development-showcase/api-integration/">
+
+</head>
+
+<body>
+
+  <a href="#main" class="skip-link">
+    Skip to content
+  </a>
+
+  <!-- SHARED HEADER -->
+
+  <header class="demo-header">
+
+    <a href="../index.html" class="brand">
+      <img
+        src="../images/KC-Logo-1380x400.png"
+        alt="Kimber Capuchino"
+        width="1380"
+        height="400"
+        class="brand-logo">
+    </a>
+
+    <nav class="main-nav" aria-label="Main navigation">
+
+      <a href="../index.html">
+        &larr; Back to showcase
+      </a>
+
+      <a href="https://kimbercapuchino.com/">
+        Portfolio ↗
+      </a>
+
+    </nav>
+
+  </header>
+
+  <main id="main" class="container">
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+      <span class="eyebrow">
+        Technical exploration / API integration
+      </span>
+
+      <h1>
+        From data
+        <em>to insight.</em>
+      </h1>
+
+      <p>
+        A live integration with the GitHub REST API,
+        exploring asynchronous programming, data
+        transformation and dynamic interface rendering.
+      </p>
+
+      <div class="technology-tags">
+        <span>REST API</span>
+        <span>JavaScript ES Modules</span>
+        <span>Async/Await</span>
+        <span>JSON</span>
+        <span>Client-side caching</span>
+      </div>
+
+    </section>
+
+
+    <!-- API REQUEST -->
+
+    <section class="panel request-panel"
+      aria-labelledby="request-heading">
+
+      <div class="section-heading">
+
+        <div>
+          <span class="eyebrow">01 / Request</span>
+          <h2 id="request-heading">Repository explorer</h2>
+        </div>
+
+        <span class="live-indicator">
+          Live API
+        </span>
+
+      </div>
+
+      <form id="search-form">
+
+        <label for="username">
+          GitHub username
+        </label>
+
+        <div class="search-row">
+
+          <input
+            type="text"
+            id="username"
+            name="username"
+            value="kcapuchino"
+            placeholder="Enter a GitHub username"
+            autocomplete="off"
+            spellcheck="false"
+            maxlength="39"
+            required>
+
+          <button type="submit" id="fetch-button">
+            Fetch data
+          </button>
+
+          <button
+            type="button"
+            id="cancel-button"
+            class="button-secondary"
+            hidden>
+            Cancel
+          </button>
+
+        </div>
+
+        <p class="helper-text">
+          Explore any public GitHub profile.
+          No authentication required.
+        </p>
+
+      </form>
+
+      <div class="endpoint">
+
+        <span class="method">GET</span>
+
+        <code id="endpoint-url">
+          https://api.github.com/users/kcapuchino
+        </code>
+
+      </div>
+
+      <div id="request-status"
+        class="request-status"
+        role="status"
+        aria-live="polite">
+        Ready to request data.
+      </div>
+
+    </section>
+
+
+    <!-- LOADING STATE -->
+
+    <section id="loading-state"
+      class="panel loading-state"
+      role="status"
+      hidden>
+
+      <div class="spinner" aria-hidden="true"></div>
+
+      <h2>Retrieving repository data</h2>
+
+      <p>
+        Connecting to GitHub and processing
+        the API response.
+      </p>
+
+    </section>
+
+
+    <!-- ERROR STATE -->
+
+    <section id="error-state"
+      class="panel error-state"
+      role="alert"
+      hidden>
+
+      <h2>Unable to retrieve data</h2>
+
+      <p id="error-message"></p>
+
+      <button type="button" id="retry-button">
+        Try again
+      </button>
+
+    </section>
+
+
+    <!-- RESULTS -->
+
+    <div id="results" hidden>
+
+      <!-- RESPONSE TELEMETRY -->
+
+      <section class="telemetry"
+        aria-label="API response metrics">
+
+        <div class="telemetry-item">
+          <span>HTTP status</span>
+          <strong id="http-status">—</strong>
+        </div>
+
+        <div class="telemetry-item">
+          <span>Request duration</span>
+          <strong id="response-time">—</strong>
+        </div>
+
+        <div class="telemetry-item">
+          <span>Requests remaining</span>
+          <strong id="rate-limit">—</strong>
+        </div>
+
+        <div class="telemetry-item">
+          <span>Data source</span>
+          <strong id="cache-status">—</strong>
+        </div>
+
+      </section>
+
+
+      <!-- USER PROFILE -->
+
+      <section class="panel profile-panel"
+        aria-labelledby="profile-heading">
+
+        <span class="eyebrow">02 / Profile</span>
+
+        <div class="profile">
+
+          <img id="profile-avatar"
+            width="80"
+            height="80"
+            alt="">
+
+          <div class="profile-info">
+
+            <h2 id="profile-heading">
+              GitHub profile
+            </h2>
+
+            <p id="profile-username"></p>
+
+            <p id="profile-bio"></p>
+
+            <a id="profile-link"
+              target="_blank"
+              rel="noopener noreferrer">
+              View GitHub profile ↗
+            </a>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- AGGREGATED METRICS -->
+
+      <section class="dashboard-section"
+        aria-labelledby="metrics-heading">
+
+        <span class="eyebrow">03 / Data transformation</span>
+
+        <h2 id="metrics-heading">
+          Repository intelligence
+        </h2>
+
+        <p class="section-description">
+          Aggregated metrics calculated from
+          retrieved public repository data.
+        </p>
+
+        <div class="metric-grid">
+
+          <article class="metric-card">
+            <span>Repositories</span>
+            <strong id="total-repositories">—</strong>
+            <small>Public repositories retrieved</small>
+          </article>
+
+          <article class="metric-card">
+            <span>Languages</span>
+            <strong id="total-languages">—</strong>
+            <small>Distinct primary languages</small>
+          </article>
+
+          <article class="metric-card">
+            <span>Stars</span>
+            <strong id="total-stars">—</strong>
+            <small>Combined repository stars</small>
+          </article>
+
+          <article class="metric-card">
+            <span>Forks</span>
+            <strong id="total-forks">—</strong>
+            <small>Combined repository forks</small>
+          </article>
+
+        </div>
+
+        <p id="pagination-notice"
+          class="helper-text"
+          hidden>
+        </p>
+
+      </section>
+
+
+      <!-- LANGUAGE VISUALIZATION -->
+
+      <section class="panel"
+        aria-labelledby="language-heading">
+
+        <span class="eyebrow">04 / Visualization</span>
+
+        <h2 id="language-heading">
+          Language distribution
+        </h2>
+
+        <p class="section-description">
+          Distribution based on each repository's
+          primary programming language.
+        </p>
+
+        <div id="language-chart"
+          class="language-chart">
+        </div>
+
+      </section>
+
+
+      <!-- REPOSITORY INVENTORY -->
+
+      <section class="panel"
+        aria-labelledby="repository-heading">
+
+        <span class="eyebrow">05 / Dynamic rendering</span>
+
+        <h2 id="repository-heading">
+          Repository inventory
+        </h2>
+
+        <div class="filter-row">
+
+          <div class="field">
+
+            <label for="repository-search">
+              Search repositories
+            </label>
+
+            <input
+              type="search"
+              id="repository-search"
+              placeholder="Search by name or description">
+
+          </div>
+
+          <div class="field">
+
+            <label for="language-filter">
+              Language
+            </label>
+
+            <select id="language-filter">
+              <option value="">All languages</option>
+            </select>
+
+          </div>
+
+          <div class="field">
+
+            <label for="sort-order">
+              Sort by
+            </label>
+
+            <select id="sort-order">
+              <option value="updated">Recently updated</option>
+              <option value="stars">Most stars</option>
+              <option value="forks">Most forks</option>
+              <option value="name">Name A–Z</option>
+            </select>
+
+          </div>
+
+        </div>
+
+        <p id="repository-count"
+          class="helper-text"
+          role="status">
+        </p>
+
+        <div id="repository-grid"
+          class="repository-grid">
+        </div>
+
+        <div id="empty-state"
+          class="empty-state"
+          hidden>
+
+          <h3>No repositories found</h3>
+
+          <p>
+            Try changing your search or filters.
+          </p>
+
+        </div>
+
+      </section>
+
+
+      <!-- RAW API RESPONSE -->
+
+      <section class="panel"
+        aria-labelledby="json-heading">
+
+        <span class="eyebrow">06 / Developer tools</span>
+
+        <h2 id="json-heading">
+          Inspect the API response
+        </h2>
+
+        <p class="section-description">
+          Explore the original JSON data before
+          it is transformed into interface components.
+        </p>
+
+        <details class="response-details">
+
+          <summary>View raw JSON response</summary>
+
+          <div class="code-block">
+
+            <div class="code-toolbar">
+
+              <label for="response-type">
+                Response
+              </label>
+
+              <select id="response-type">
+                <option value="profile">User profile</option>
+                <option value="repositories">Repositories</option>
+              </select>
+
+              <button
+                type="button"
+                id="copy-json"
+                class="button-secondary">
+                Copy JSON
+              </button>
+
+            </div>
+
+            <pre><code id="json-output"></code></pre>
+
+          </div>
+
+        </details>
+
+        <p id="copy-status"
+          class="helper-text"
+          role="status">
+        </p>
+
+      </section>
+
+    </div>
+
+
+    <!-- TECHNICAL ARCHITECTURE -->
+
+    <section class="architecture-section"
+      aria-labelledby="architecture-heading">
+
+      <span class="eyebrow">07 / Architecture</span>
+
+      <h2 id="architecture-heading">
+        How it works
+      </h2>
+
+      <div class="architecture-grid">
+
+        <article class="architecture-card">
+
+          <span class="step-number">01</span>
+
+          <h3>Request</h3>
+
+          <p>
+            Asynchronous HTTP requests retrieve
+            public data from the GitHub REST API.
+          </p>
+
+          <code>fetch() · AbortController</code>
+
+        </article>
+
+        <article class="architecture-card">
+
+          <span class="step-number">02</span>
+
+          <h3>Process</h3>
+
+          <p>
+            JSON responses are parsed, cached,
+            aggregated and transformed.
+          </p>
+
+          <code>Map · Array methods · JSON</code>
+
+        </article>
+
+        <article class="architecture-card">
+
+          <span class="step-number">03</span>
+
+          <h3>Render</h3>
+
+          <p>
+            Interface components update dynamically
+            using the processed application data.
+          </p>
+
+          <code>DOM · Events · State</code>
+
+        </article>
+
+      </div>
+
+      <div class="source-links">
+
+        <a href="https://github.com/kcapuchino/web-development-showcase/tree/main/api-integration">
+          Explore source code ↗
+        </a>
+
+        <a href="https://docs.github.com/en/rest">
+          GitHub API documentation ↗
+        </a>
+
+      </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+      <p>
+        KC / Technical Explorations
+      </p>
+
+      <p>
+        An independent, AI-assisted exploration
+        of API integration and front-end architecture.
+      </p>
+
+      <nav aria-label="Footer navigation">
+
+        <a href="../index.html">Technical showcase</a>
+
+        <a href="https://kimbercapuchino.com/">
+          Portfolio
+        </a>
+
+        <a href="https://github.com/kcapuchino">
+          GitHub
+        </a>
+
+      </nav>
+
+    </footer>
+
+  </main>
+
+  <script type="module" src="app.js"></script>
+
+</body>
+
+</html>
