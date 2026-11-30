@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>Architecture & Technical Thinking | Kimber Capuchino</title>
+
+  <meta name="description"
+        content="Exploring technical architecture, design systems, application logic, accessibility and intentional technology choices.">
+
+  <link rel="icon" type="image/png"
+        href="../favicon.png">
+
+  <link rel="stylesheet" href="../showcase-nav.css">
+  <link rel="stylesheet" href="styles.css">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title"
+        content="Architecture & Technical Thinking | Kimber Capuchino">
+  <meta property="og:description"
+        content="More than making it work. Understanding why it works.">
+  <meta property="og:image"
+        content="https://kimbercapuchino.com/images/social-share.jpg">
+  <meta property="og:url"
+        content="https://kcapuchino.github.io/web-development-showcase/architecture/">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title"
+        content="Architecture & Technical Thinking">
+  <meta name="twitter:description"
+        content="Exploring the thinking behind the code.">
+  <meta name="twitter:image"
+        content="https://kimbercapuchino.com/images/social-share.jpg">
+
+  <link rel="canonical"
+        href="https://kcapuchino.github.io/web-development-showcase/architecture/">
+
+</head>
+
+<body>
+
+<a class="skip-link" href="#main">
+  Skip to content
+</a>
+
+<div class="container">
+
+  <header class="demo-header">
+
+    <a href="../" class="brand">
+      <img
+        src="../images/KC-Logo-1380x400.png"
+        alt="Kimber Capuchino"
+        width="1380"
+        height="400"
+        class="brand-logo">
+    </a>
+
+    <nav class="main-nav" aria-label="Main navigation">
+
+      <a href="../">Showcase</a>
+
+      <a href="./" aria-current="page">
+        Architecture
+      </a>
+
+      <a href="https://kimbercapuchino.com/"
+         class="external-link">Portfolio</a>
+
+      <a href="https://github.com/kcapuchino"
+         class="external-link">GitHub</a>
+
+      <a href="https://www.linkedin.com/in/kimber-capuchino"
+         class="external-link">LinkedIn</a>
+
+    </nav>
+
+  </header>
+
+  <main id="main">
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+      <span class="eyebrow">
+        Architecture & Technical Thinking
+      </span>
+
+      <h1>
+        More than making it work.
+        <em>Understanding why it works.</em>
+      </h1>
+
+      <p>
+        My approach to development extends beyond
+        the interface. I explore how technologies
+        interact, how architectural decisions
+        influence the user experience, and how
+        thoughtful implementation can improve
+        performance, consistency and maintainability.
+      </p>
+
+    </section>
+
+    <!-- SECTION NAVIGATION -->
+
+    <nav class="topic-grid" aria-label="Architecture topics">
+
+      <a href="#systems" class="topic">
+        <span>01</span>
+        <strong>Design systems</strong>
+        <small>Tokens & components</small>
+      </a>
+
+      <a href="#data" class="topic">
+        <span>02</span>
+        <strong>Data architecture</strong>
+        <small>APIs & application logic</small>
+      </a>
+
+      <a href="#technology" class="topic">
+        <span>03</span>
+        <strong>Technology choices</strong>
+        <small>Performance & complexity</small>
+      </a>
+
+      <a href="#accessibility" class="topic">
+        <span>04</span>
+        <strong>Inclusive development</strong>
+        <small>Native browser behavior</small>
+      </a>
+
+      <a href="#workflow" class="topic">
+        <span>05</span>
+        <strong>Development lifecycle</strong>
+        <small>Version control & deployment</small>
+      </a>
+
+      <a href="#ai" class="topic">
+        <span>06</span>
+        <strong>AI collaboration</strong>
+        <small>Implementation & validation</small>
+      </a>
+
+    </nav>
+
+    <!-- 01 DESIGN SYSTEMS -->
+
+    <section class="architecture-section" id="systems">
+
+      <div class="section-intro">
+
+        <span class="eyebrow">
+          01 / Scalable systems
+        </span>
+
+        <h2>Build once. Scale consistently.</h2>
+
+        <p>
+          Rather than defining colors, spacing and
+          typography independently in every component,
+          I separate shared design decisions from
+          component styling and interface structure.
+        </p>
+
+      </div>
+
+      <div class="architecture-layout">
+
+        <div class="diagram">
+
+          <div class="diagram-node">
+            <strong>Design tokens</strong>
+            <code>tokens.css · tokens.json</code>
+            <small>Shared design decisions</small>
+          </div>
+
+          <div class="connector" aria-hidden="true"></div>
+
+          <div class="diagram-node">
+            <strong>Semantic values</strong>
+            <code>--color-primary</code>
+            <small>Purpose rather than appearance</small>
+          </div>
+
+          <div class="connector" aria-hidden="true"></div>
+
+          <div class="diagram-split">
+
+            <div class="diagram-node">
+              <strong>Component styles</strong>
+              <code>components.css</code>
+              <small>Reusable interface patterns</small>
+            </div>
+
+            <div class="diagram-node">
+              <strong>Theme overrides</strong>
+              <code>data-theme</code>
+              <small>Context-specific values</small>
+            </div>
+
+          </div>
+
+          <div class="connector" aria-hidden="true"></div>
+
+          <div class="diagram-node result">
+            <strong>Consistent interfaces</strong>
+            <small>Buttons · Cards · Forms · Navigation</small>
+          </div>
+
+        </div>
+
+        <div class="reasoning">
+
+          <h3>How it works</h3>
+
+          <p>
+            Components reference semantic CSS variables
+            instead of hardcoded values. Changing a
+            shared variable can update every component
+            that depends on it.
+          </p>
+
+          <h3>Why I chose this approach</h3>
+
+          <p>
+            Centralized decisions reduce duplication,
+            support consistent styling and make global
+            changes easier to manage.
+          </p>
+
+          <h3>The trade-off</h3>
+
+          <p>
+            A design system requires upfront planning,
+            naming conventions and ongoing governance.
+            For a small one-off page, that additional
+            abstraction may not be necessary.
+          </p>
+
+          <div class="code-example">
+            <span class="code-label">Shared values</span>
+            <pre><code>:root {
+  --color-primary: #536344;
+}
+
+.button {
+  background: var(--color-primary);
+}</code></pre>
+          </div>
+
+          <div class="section-links">
+
+            <a href="../design-system/"
+               class="external-link">Live design system</a>
+
+            <a href="https://github.com/kcapuchino/web-development-showcase/tree/main/design-system"
+               class="external-link">View source</a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- 02 DATA ARCHITECTURE -->
+
+    <section class="architecture-section" id="data">
+
+      <div class="section-intro">
+
+        <span class="eyebrow">
+          02 / Separation of responsibilities
+        </span>
+
+        <h2>From raw data to meaningful experiences.</h2>
+
+        <p>
+          Separating presentation, application logic
+          and API communication creates clearer
+          responsibilities and makes individual parts
+          of an application easier to troubleshoot.
+        </p>
+
+      </div>
+
+      <div class="architecture-layout">
+
+        <div class="diagram">
+
+          <div class="diagram-node">
+            <strong>Presentation layer</strong>
+            <code>index.html · styles.css</code>
+            <small>Structure & visual hierarchy</small>
+          </div>
+
+          <div class="connector bidirectional"
+               aria-hidden="true"></div>
+
+          <div class="diagram-node">
+            <strong>Application layer</strong>
+            <code>app.js</code>
+            <small>Validation, state & rendering</small>
+          </div>
+
+          <div class="connector bidirectional"
+               aria-hidden="true"></div>
+
+          <div class="diagram-node">
+            <strong>Data layer</strong>
+            <code>api.js</code>
+            <small>Requests, caching & error handling</small>
+          </div>
+
+          <div class="connector bidirectional"
+               aria-hidden="true"></div>
+
+          <div class="diagram-node result">
+            <strong>External data source</strong>
+            <small>GitHub REST API · JSON</small>
+          </div>
+
+        </div>
+
+        <div class="reasoning">
+
+          <h3>How it works</h3>
+
+          <p>
+            User input is validated by the application
+            layer. The API layer retrieves repository
+            data asynchronously, and the application
+            transforms that data into meaningful
+            dashboard metrics.
+          </p>
+
+          <h3>Why separate the files?</h3>
+
+          <p>
+            Interface changes do not necessarily require
+            changes to network requests. Centralizing
+            API communication also makes error handling
+            and request caching easier to manage.
+          </p>
+
+          <h3>The trade-off</h3>
+
+          <p>
+            Caching reduces repeated requests but can
+            introduce stale data. Pagination improves
+            coverage but increases request volume.
+            External APIs also introduce dependencies
+            and rate limits.
+          </p>
+
+          <div class="code-example">
+            <span class="code-label">Asynchronous data flow</span>
+            <pre><code>const response = await fetch(url);
+
+if (!response.ok) {
+  throw new Error("Request failed");
+}
+
+const data = await response.json();</code></pre>
+          </div>
+
+          <div class="section-links">
+
+            <a href="../api-integration/"
+               class="external-link">Live API dashboard</a>
+
+            <a href="https://github.com/kcapuchino/web-development-showcase/tree/main/api-integration"
+               class="external-link">View source</a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- 03 TECHNOLOGY CHOICES -->
+
+    <section class="architecture-section" id="technology">
+
+      <div class="section-intro">
+
+        <span class="eyebrow">
+          03 / Intentional technology choices
+        </span>
+
+        <h2>Choose technology around the problem.</h2>
+
+        <p>
+          Different experiences have different technical
+          requirements. I consider the relationship
+          between functionality, complexity, performance
+          and long-term maintenance when selecting tools.
+        </p>
+
+      </div>
+
+      <div class="technology-grid">
+
+        <article class="technology-card">
+
+          <span class="eyebrow">Content-driven websites</span>
+
+          <h3>Astro</h3>
+
+          <p>
+            Reusable components, static generation and
+            minimal client-side JavaScript by default.
+          </p>
+
+          <h4>Why it fits</h4>
+
+          <p>
+            Well suited to portfolios and content-focused
+            websites where performance and maintainability
+            are priorities.
+          </p>
+
+          <h4>Trade-off</h4>
+
+          <p>
+            Highly interactive experiences may require
+            additional client-side components.
+          </p>
+
+          <a href="https://github.com/kcapuchino/web-development-showcase/tree/main/astro-components"
+            class="external-link">
+            Explore component architecture
+         </a>
+
+        </article>
+
+        <article class="technology-card">
+
+          <span class="eyebrow">Data-driven applications</span>
+
+          <h3>Python + Streamlit</h3>
+
+          <p>
+            Data processing, automation and interactive
+            application development.
+          </p>
+
+          <h4>Why it fits</h4>
+
+          <p>
+            Useful for rapidly developing analytical
+            tools such as my Sitewise website auditing
+            application.
+          </p>
+
+          <h4>Trade-off</h4>
+
+          <p>
+            Streamlit's execution model and interface
+            conventions can limit highly customized
+            application experiences.
+          </p>
+
+          <a href="https://kimbercapuchino.com/strategy-innovation/"
+             class="external-link">Explore Sitewise</a>
+
+        </article>
+
+        <article class="technology-card">
+
+          <span class="eyebrow">Lightweight interactions</span>
+
+          <h3>Vanilla JavaScript</h3>
+
+          <p>
+            Browser-native functionality without
+            additional framework dependencies.
+          </p>
+
+          <h4>Why it fits</h4>
+
+          <p>
+            Useful for filtering, interactive diagrams,
+            data visualization and small dashboards.
+          </p>
+
+          <h4>Trade-off</h4>
+
+          <p>
+            Larger applications may benefit from
+            structured state management and framework
+            conventions.
+          </p>
+
+          <a href="../javascript/interactive-filter.html"
+             class="external-link">Explore interactions</a>
+
+        </article>
+
+        <article class="technology-card">
+
+          <span class="eyebrow">Interface foundations</span>
+
+          <h3>HTML + CSS</h3>
+
+          <p>
+            Semantic structure, responsive presentation
+            and native browser functionality.
+          </p>
+
+          <h4>Why it fits</h4>
+
+          <p>
+            Native browser capabilities can solve many
+            interface requirements without introducing
+            unnecessary JavaScript.
+          </p>
+
+          <h4>Trade-off</h4>
+
+          <p>
+            Complex application state and dynamic data
+            require additional programming logic.
+          </p>
+
+          <a href="../responsive-layouts/hero-layout.html"
+             class="external-link">Explore responsive design</a>
+
+        </article>
+
+      </div>
+
+    </section>
+
+    <!-- 04 ACCESSIBILITY -->
+
+    <section class="architecture-section" id="accessibility">
+
+      <div class="section-intro">
+
+        <span class="eyebrow">
+          04 / Inclusive development
+        </span>
+
+        <h2>Start with what the browser already knows.</h2>
+
+        <p>
+          Accessibility is an architectural consideration,
+          not simply a visual adjustment made after
+          development.
+        </p>
+
+      </div>
+
+      <div class="comparison-grid">
+
+        <article class="comparison-card">
+
+          <span class="eyebrow">Custom implementation</span>
+
+          <h3>Recreating native behavior</h3>
+
+          <div class="code-example">
+            <pre><code>&lt;div class="accordion"&gt;
+  &lt;div class="trigger"&gt;
+    Question
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+
+          <p>
+            A custom implementation requires additional
+            work to support keyboard interaction,
+            expanded states and accessible semantics.
+          </p>
+
+        </article>
+
+        <article class="comparison-card preferred">
+
+          <span class="eyebrow">Native implementation</span>
+
+          <h3>Using semantic HTML</h3>
+
+          <div class="code-example">
+            <pre><code>&lt;details&gt;
+  &lt;summary&gt;Question&lt;/summary&gt;
+  &lt;p&gt;Answer&lt;/p&gt;
+&lt;/details&gt;</code></pre>
+          </div>
+
+          <p>
+            Native elements provide built-in disclosure
+            behavior and keyboard interaction without
+            requiring custom JavaScript.
+          </p>
+
+        </article>
+
+      </div>
+
+      <div class="reasoning-note">
+
+        <h3>Why this matters</h3>
+
+        <p>
+          Choosing native elements when appropriate
+          reduces implementation complexity and the
+          amount of custom interaction logic to maintain.
+          Accessibility testing is still necessary,
+          particularly across browsers and assistive
+          technologies.
+        </p>
+
+        <div class="section-links">
+
+          <a href="../accessibility/accessible-accordion.html"
+             class="external-link">Live accordion</a>
+
+          <a href="https://github.com/kcapuchino/web-development-showcase/tree/main/accessibility"
+             class="external-link">View source</a>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- 05 DEVELOPMENT LIFECYCLE -->
+
+    <section class="architecture-section" id="workflow">
+
+      <div class="section-intro">
+
+        <span class="eyebrow">
+          05 / Development lifecycle
+        </span>
+
+        <h2>Design for continuous improvement.</h2>
+
+        <p>
+          Version control and deployment workflows
+          connect development decisions with the
+          published user experience.
+        </p>
+
+      </div>
+
+      <ol class="workflow">
+
+        <li>
+          <span>01</span>
+          <strong>Local development</strong>
+          <small>VS Code</small>
+          <p>Implement and refine changes.</p>
+        </li>
+
+        <li>
+          <span>02</span>
+          <strong>Local validation</strong>
+          <small>Browser testing</small>
+          <p>Check functionality and responsive behavior.</p>
+        </li>
+
+        <li>
+          <span>03</span>
+          <strong>Version control</strong>
+          <small>Git · GitHub</small>
+          <p>Track and document changes.</p>
+        </li>
+
+        <li>
+          <span>04</span>
+          <strong>Deployment</strong>
+          <small>Netlify · GitHub Pages</small>
+          <p>Publish and verify the live experience.</p>
+        </li>
+
+      </ol>
+
+      <div class="reasoning-note">
+
+        <h3>Why this workflow?</h3>
+
+        <p>
+          Separating local development from production
+          makes it possible to validate changes before
+          publishing. Version history provides a record
+          of decisions and supports recovery when
+          changes introduce unexpected problems.
+        </p>
+
+        <p>
+          My current workflow includes manual validation.
+          Automated accessibility checks, regression
+          testing and deployment quality gates are
+          opportunities for further development.
+        </p>
+
+      </div>
+
+    </section>
+
+    <!-- 06 AI COLLABORATION -->
+
+    <section class="architecture-section" id="ai">
+
+      <div class="section-intro">
+
+        <span class="eyebrow">
+          06 / AI-assisted development
+        </span>
+
+        <h2>Human direction. Technical exploration.</h2>
+
+        <p>
+          I use AI as a development collaborator to
+          explore implementation approaches, expand
+          my technical understanding and translate
+          ideas into functional digital experiences.
+        </p>
+
+      </div>
+
+      <div class="architecture-layout">
+
+        <div class="diagram">
+
+          <div class="diagram-node">
+            <strong>Human direction</strong>
+            <small>Requirements · Design · Constraints</small>
+          </div>
+
+          <div class="connector bidirectional"
+               aria-hidden="true"></div>
+
+          <div class="diagram-node">
+            <strong>AI-assisted exploration</strong>
+            <small>Code generation · Alternatives · Debugging</small>
+          </div>
+
+          <div class="connector bidirectional"
+               aria-hidden="true"></div>
+
+          <div class="diagram-node">
+            <strong>Implementation & review</strong>
+            <small>Integration · Testing · Refinement</small>
+          </div>
+
+          <div class="connector" aria-hidden="true"></div>
+
+          <div class="diagram-node result">
+            <strong>Working digital experience</strong>
+            <small>Continuous learning & improvement</small>
+          </div>
+
+        </div>
+
+        <div class="reasoning">
+
+          <h3>My role</h3>
+
+          <p>
+            I define the experience, establish
+            requirements, evaluate proposed solutions,
+            integrate changes and test the resulting
+            functionality.
+          </p>
+
+          <h3>Why use AI?</h3>
+
+          <p>
+            AI helps me explore unfamiliar technologies,
+            compare implementation approaches and
+            accelerate development while building my
+            technical knowledge.
+          </p>
+
+          <h3>The responsibility</h3>
+
+          <p>
+            Generated code is not automatically correct,
+            secure or accessible. It requires review,
+            testing and an understanding of the
+            relationships between its components.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- CLOSING -->
+
+    <section class="closing">
+
+      <span class="eyebrow">The bigger picture</span>
+
+      <h2>
+        Design with intention.
+        <em>Build with understanding.</em>
+      </h2>
+
+      <p>
+        These explorations reflect my ongoing effort
+        to connect human-centered design, technical
+        implementation and strategic problem-solving.
+      </p>
+
+      <a href="../" class="back-link">
+        Explore the technical showcase
+      </a>
+
+    </section>
+
+  </main>
+
+  <footer>
+
+    <span>Kimber Capuchino · Technical Showcase</span>
+
+    <nav class="main-nav" aria-label="Footer navigation">
+
+      <a href="../">Showcase</a>
+
+      <a href="./" aria-current="page">Architecture</a>
+
+      <a href="https://kimbercapuchino.com/"
+         class="external-link">Portfolio</a>
+
+      <a href="https://github.com/kcapuchino"
+         class="external-link">GitHub</a>
+
+      <a href="https://www.linkedin.com/in/kimber-capuchino"
+         class="external-link">LinkedIn</a>
+
+    </nav>
+
+  </footer>
+
+</div>
+
+</body>
+</html>

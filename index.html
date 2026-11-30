@@ -318,6 +318,219 @@
             font-size: 12px;
             padding: 6px 0;
         }
+    }
+        /* =====================================
+        TECHNICAL THINKING
+        ===================================== */
+
+        .architecture-feature {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: clamp(30px, 5vw, 80px);
+        margin-top: 64px;
+        padding: 48px;
+        background: #e5e9df;
+        border: 1px solid var(--border);
+        }
+
+        .architecture-intro h2 {
+        font-size: clamp(30px, 4vw, 48px);
+        line-height: 1.1;
+        letter-spacing: -0.04em;
+        margin: 16px 0 24px;
+        }
+
+        .architecture-intro h2 em {
+        display: block;
+        font-family: Georgia, serif;
+        font-weight: normal;
+        color: var(--accent);
+        }
+
+        .architecture-intro p {
+        font-size: 16px;
+        line-height: 1.7;
+        max-width: 480px;
+        }
+
+        .architecture-link {
+        display: inline-block;
+        margin-top: 16px;
+        font-size: 14px;
+        font-weight: 600;
+        }
+
+        .architecture-diagram {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 20px;
+        }
+
+        .architecture-branch {
+        display: flex;
+        flex-direction: column;
+        }
+
+        .architecture-node {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 4px;
+        width: 100%;
+        min-height: 84px;
+        padding: 16px 10px;
+        background: #ffffff;
+        border: 1px solid var(--border);
+        color: var(--text);
+        font-family: inherit;
+        cursor: pointer;
+        transition: background 0.2s ease,
+                    border-color 0.2s ease,
+                    transform 0.2s ease;
+        }
+
+        .architecture-node:hover,
+        .architecture-node.is-active {
+        background: #f3f1e9;
+        border-color: var(--accent);
+        transform: translateY(-2px);
+        }
+
+        .architecture-node:focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 4px;
+        }
+
+        .node-label {
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.4;
+        }
+
+        .node-caption {
+        font-size: 11px;
+        color: var(--accent);
+        line-height: 1.5;
+        }
+
+        /* Vertical connections */
+
+        .architecture-connector {
+        position: relative;
+        width: 1px;
+        height: 28px;
+        margin: 0 auto;
+        background: var(--accent);
+        }
+
+        .architecture-connector::after {
+        content: "";
+        position: absolute;
+        bottom: 2px;
+        left: -3px;
+        width: 6px;
+        height: 6px;
+        border-right: 1px solid var(--accent);
+        border-bottom: 1px solid var(--accent);
+        transform: rotate(45deg);
+        }
+
+        /* Merging connections */
+
+        .architecture-merge {
+        grid-column: 1 / -1;
+        height: 50px;
+        color: var(--accent);
+        }
+
+        .architecture-merge svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+        }
+
+        /* Final experience */
+
+        .architecture-result {
+        grid-column: 1 / -1;
+        background: var(--accent);
+        color: #ffffff;
+        border-color: var(--accent);
+        }
+
+        .architecture-result .node-caption {
+        color: #ffffff;
+        }
+
+        .architecture-result:hover,
+        .architecture-result.is-active {
+        background: #394830;
+        }
+
+        .architecture-detail {
+        min-height: 68px;
+        margin: 18px 0 0;
+        font-size: 13px;
+        line-height: 1.6;
+        color: #40453e;
+        text-align: center;
+        }
+
+        /* Responsive layout */
+
+        @media (max-width: 900px) {
+
+        .architecture-feature {
+            grid-template-columns: 1fr;
+            padding: 32px;
+            gap: 32px;
+        }
+
+        .architecture-intro p {
+            max-width: 100%;
+        }
+
+        .architecture-visual {
+            width: 100%;
+            max-width: 520px;
+            margin: auto;
+        }
+
+        }
+
+        @media (max-width: 600px) {
+
+        .architecture-feature {
+            margin-top: 40px;
+            padding: 24px 16px;
+        }
+
+        .architecture-diagram {
+            column-gap: 12px;
+        }
+
+        .node-label {
+            font-size: 12px;
+        }
+
+        .node-caption {
+            font-size: 10px;
+        }
+
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+        .architecture-node {
+            transition: none;
+        }
+
+        .architecture-node:hover,
+        .architecture-node.is-active {
+            transform: none;
+        }
 
         }
   </style>
@@ -340,23 +553,27 @@
 
     <nav class="main-nav" aria-label="Main navigation">
 
-  <a href="./" aria-current="page">
-    Showcase
-  </a>
+        <a href="./" aria-current="page">
+            Showcase
+        </a>
 
-  <a href="https://kimbercapuchino.com/" class="external-link">
-    Portfolio
-  </a>
+        <a href="./architecture/">
+            Architecture
+        </a>
 
-  <a href="https://github.com/kcapuchino" class="external-link">
-    GitHub
-  </a>
+        <a href="https://kimbercapuchino.com/" class="external-link">
+            Portfolio
+        </a>
 
-  <a href="https://www.linkedin.com/in/kimber-capuchino" class="external-link">
-    LinkedIn
-  </a>
+        <a href="https://github.com/kcapuchino" class="external-link">
+            GitHub
+        </a>
 
-</nav>
+        <a href="https://www.linkedin.com/in/kimber-capuchino" class="external-link">
+            LinkedIn
+        </a>
+
+    </nav>
 
     </header>
 
@@ -400,7 +617,129 @@
 
       </section>
 
-      <section class="about">
+      <!-- TECHNICAL THINKING -->
+
+<section class="architecture-feature"
+         aria-labelledby="architecture-heading">
+
+  <div class="architecture-intro">
+
+    <div class="eyebrow">
+      Technical Thinking
+    </div>
+
+    <h2 id="architecture-heading">
+      Understanding the
+      <em>connections.</em>
+    </h2>
+
+    <p>
+      Good development goes beyond making things
+      work. It's understanding how technologies
+      interact, why architectural decisions matter
+      and how those decisions influence scalability,
+      performance and maintainability.
+    </p>
+
+    <a href="./architecture/"
+       class="architecture-link external-link">
+      Explore my technical approach
+    </a>
+
+  </div>
+
+  <div class="architecture-visual">
+
+    <div class="architecture-diagram">
+
+      <div class="architecture-branch">
+
+        <button class="architecture-node"
+                type="button"
+                data-detail="Centralized design decisions make global updates easier and reduce inconsistencies.">
+          <span class="node-label">Design tokens</span>
+          <span class="node-caption">Consistency</span>
+        </button>
+
+        <div class="architecture-connector"
+             aria-hidden="true"></div>
+
+        <button class="architecture-node"
+                type="button"
+                data-detail="Reusable components translate shared design decisions into consistent interfaces.">
+          <span class="node-label">Components</span>
+          <span class="node-caption">Reusability</span>
+        </button>
+
+      </div>
+
+      <div class="architecture-branch">
+
+        <button class="architecture-node"
+                type="button"
+                data-detail="External APIs provide information that can be retrieved, processed and transformed.">
+          <span class="node-label">Data sources</span>
+          <span class="node-caption">Information</span>
+        </button>
+
+        <div class="architecture-connector"
+             aria-hidden="true"></div>
+
+        <button class="architecture-node"
+                type="button"
+                data-detail="Application logic manages interactions, validates input and processes data.">
+          <span class="node-label">Application logic</span>
+          <span class="node-caption">Functionality</span>
+        </button>
+
+      </div>
+
+      <div class="architecture-merge"
+           aria-hidden="true">
+
+        <svg viewBox="0 0 300 50"
+             preserveAspectRatio="none">
+
+          <path d="M75 0 V20 H150 V46
+                   M225 0 V20 H150
+                   M145 40 L150 46 L155 40"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                vector-effect="non-scaling-stroke"/>
+
+        </svg>
+
+      </div>
+
+      <button class="architecture-node architecture-result"
+              type="button"
+              data-detail="Design, data and application logic come together to create a functional digital experience.">
+
+        <span class="node-label">
+          Digital experience
+        </span>
+
+        <span class="node-caption">
+          Accessible · Scalable · Maintainable
+        </span>
+
+      </button>
+
+    </div>
+
+    <p class="architecture-detail"
+       id="architecture-detail"
+       aria-live="polite">
+      Select a layer to explore its role
+      in the digital experience.
+    </p>
+
+  </div>
+
+</section>
+
+<section class="about">
         <h2>About this collection</h2>
 
         <p>
@@ -423,27 +762,32 @@
 
     <footer>
 
-  <span>Kimber Capuchino · Technical Showcase</span>
+        <span>Kimber Capuchino · Technical Showcase</span>
 
-  <nav class="main-nav" aria-label="Footer navigation">
+        <nav class="main-nav" aria-label="Footer navigation">
 
-    <a href="./">Showcase</a>
+        <a href="./">Showcase</a>
 
-    <a href="https://kimbercapuchino.com/">
-      Portfolio &#8599;
-    </a>
+        <a href="./architecture/">Architecture</a>
 
-    <a href="https://github.com/kcapuchino">
-      GitHub &#8599;
-    </a>
+        <a href="https://kimbercapuchino.com/"
+            class="external-link">
+            Portfolio
+        </a>
 
-    <a href="https://www.linkedin.com/in/kimber-capuchino">
-      LinkedIn &#8599;
-    </a>
+        <a href="https://github.com/kcapuchino"
+            class="external-link">
+            GitHub
+        </a>
 
-  </nav>
+        <a href="https://www.linkedin.com/in/kimber-capuchino"
+            class="external-link">
+            LinkedIn
+        </a>
 
-</footer>
+        </nav>
+
+    </footer>
 
   </div>
 
@@ -570,6 +914,42 @@
 
       grid.appendChild(card);
     });
+
+    // =====================================
+    // INTERACTIVE ARCHITECTURE DIAGRAM
+    // =====================================
+
+    const architectureNodes = document.querySelectorAll(
+    ".architecture-node"
+    );
+
+    const architectureDetail = document.getElementById(
+    "architecture-detail"
+    );
+
+    architectureNodes.forEach((node) => {
+
+    node.setAttribute("aria-pressed", "false");
+
+    function activateNode() {
+
+        architectureNodes.forEach((item) => {
+        item.classList.remove("is-active");
+        item.setAttribute("aria-pressed", "false");
+        });
+
+        node.classList.add("is-active");
+        node.setAttribute("aria-pressed", "true");
+
+        architectureDetail.textContent =
+        node.dataset.detail;
+
+    }
+
+    node.addEventListener("click", activateNode);
+
+    });
+
   </script>
 </body>
 </html>
