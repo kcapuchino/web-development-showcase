@@ -130,3 +130,21 @@
   transform: rotate(45deg);
   vertical-align: 1px;
 }
+
+@media (max-width: 600px) {
+
+  .main-nav .nav-external {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 14px;
+    width: 100%;
+  }
+
+  .main-nav .nav-external a {
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+}
