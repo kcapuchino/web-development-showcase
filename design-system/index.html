@@ -1,0 +1,1940 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>KC Design System | Kimber Capuchino</title>
+
+  <meta name="description"
+    content="An interactive design system featuring reusable components, design tokens, accessibility patterns and live customization.">
+
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components.css">
+
+  <style>
+    html {
+      scroll-padding-top: 32px;
+    }
+
+    .docs-layout {
+      display: grid;
+      grid-template-columns: 250px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      padding: var(--space-6);
+      background: var(--color-surface);
+      border-right: 1px solid var(--color-border);
+    }
+
+    .logo {
+      display: block;
+      width: 180px;
+      margin-bottom: var(--space-6);
+    }
+
+    [data-theme="dark"] .logo {
+      background: var(--neutral-50);
+      padding: var(--space-2);
+      border-radius: var(--radius-sm);
+    }
+
+    .system-name {
+      font-size: var(--font-size-xl);
+      font-weight: 600;
+      margin-bottom: var(--space-1);
+    }
+
+    .version {
+      color: var(--color-text-secondary);
+      font-size: var(--font-size-xs);
+    }
+
+    .nav-heading {
+      margin: var(--space-8) 0 var(--space-2);
+      color: var(--color-text-secondary);
+      font-size: var(--font-size-xs);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .sidebar nav a {
+      display: block;
+      padding: var(--space-2) var(--space-3);
+      color: var(--color-text);
+      text-decoration: none;
+      font-size: var(--font-size-sm);
+      border-radius: var(--radius-sm);
+    }
+
+    .sidebar nav a:hover {
+      background: var(--color-surface-muted);
+    }
+
+    .docs-main {
+      width: 100%;
+      max-width: 1200px;
+      margin-inline: auto;
+      padding: clamp(24px, 5vw, 64px);
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-4);
+      margin-bottom: var(--space-12);
+    }
+
+    .eyebrow {
+      color: var(--color-primary);
+      font-size: var(--font-size-xs);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .hero h1 {
+      margin: var(--space-4) 0;
+    }
+
+    .hero em {
+      display: block;
+      color: var(--color-primary);
+      font-family: var(--font-serif);
+      font-weight: normal;
+    }
+
+    .hero p {
+      max-width: 65ch;
+      font-size: var(--font-size-lg);
+    }
+
+    .docs-section {
+      margin-top: var(--space-16);
+      padding-top: var(--space-8);
+      border-top: 1px solid var(--color-border);
+    }
+
+    .section-number {
+      color: var(--color-primary);
+      font-family: var(--font-mono);
+      font-size: var(--font-size-xs);
+    }
+
+    .section-description {
+      color: var(--color-text-secondary);
+      max-width: var(--content-width);
+      margin-bottom: var(--space-6);
+    }
+
+    .preview {
+      padding: var(--space-6);
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-component);
+    }
+
+    .preview + .preview {
+      margin-top: var(--space-4);
+    }
+
+    .swatch-grid {
+      display: grid;
+      grid-template-columns:
+        repeat(auto-fit, minmax(110px, 1fr));
+      gap: var(--space-3);
+    }
+
+    .swatch {
+      overflow: hidden;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-component);
+      background: var(--color-surface);
+    }
+
+    .swatch-color {
+      height: 80px;
+    }
+
+    .swatch-info {
+      padding: var(--space-3);
+      font-size: var(--font-size-xs);
+    }
+
+    .swatch-info code {
+      display: block;
+      color: var(--color-text-secondary);
+      margin-top: var(--space-1);
+    }
+
+    .type-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-4);
+      padding: var(--space-4) 0;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .type-row:last-child {
+      border-bottom: 0;
+    }
+
+    .type-label {
+      color: var(--color-text-secondary);
+      font-family: var(--font-mono);
+      font-size: var(--font-size-xs);
+    }
+
+    .spacing-row {
+      display: grid;
+      grid-template-columns: 100px 1fr;
+      align-items: center;
+      gap: var(--space-4);
+      margin: var(--space-3) 0;
+      font-size: var(--font-size-xs);
+    }
+
+    .spacing-bar {
+      height: 16px;
+      background: var(--color-primary);
+    }
+
+    .code-block {
+      margin-top: var(--space-4);
+      background: var(--green-900);
+      color: var(--neutral-50);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .code-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-3) var(--space-4);
+      border-bottom: 1px solid #495448;
+      font-size: var(--font-size-xs);
+    }
+
+    .copy-button {
+      background: transparent;
+      color: white;
+      border: 1px solid #aeb9a6;
+      padding: var(--space-2) var(--space-3);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    .copy-button:focus-visible {
+      outline-color: white;
+    }
+
+    pre {
+      margin: 0;
+      padding: var(--space-4);
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: var(--font-size-sm);
+      line-height: 1.7;
+    }
+
+    .playground {
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr);
+      gap: var(--space-6);
+    }
+
+    .playground-controls {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-6);
+    }
+
+    .color-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+
+    .color-option {
+      width: 44px;
+      height: 44px;
+      border: 2px solid var(--color-border);
+      border-radius: var(--radius-full);
+      cursor: pointer;
+    }
+
+    .color-option[aria-pressed="true"] {
+      outline: 3px solid var(--color-focus);
+      outline-offset: 3px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--color-primary);
+    }
+
+    .playground-preview {
+      padding: var(--space-6);
+      background: var(--color-background);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-component);
+    }
+
+    .playground-preview .kc-card {
+      margin-bottom: var(--space-4);
+    }
+
+    .generated-code {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .footer {
+      margin-top: var(--space-16);
+      padding: var(--space-6) 0;
+      border-top: 1px solid var(--color-border);
+      color: var(--color-text-secondary);
+      font-size: var(--font-size-sm);
+    }
+
+    @media (max-width: 900px) {
+      .docs-layout {
+        grid-template-columns: 200px minmax(0, 1fr);
+      }
+
+      .playground {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .docs-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: relative;
+        height: auto;
+        border-right: 0;
+        border-bottom: 1px solid var(--color-border);
+      }
+
+      .sidebar nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-4);
+      }
+
+      .nav-heading {
+        margin-top: var(--space-4);
+      }
+
+      .preview {
+        padding: var(--space-4);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <a href="#main" class="kc-skip-link">
+    Skip to content
+  </a>
+
+  <div class="docs-layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+      <a href="../">
+        <img
+          src="../images/KC-Logo-1380x400.png"
+          alt="Kimber Capuchino"
+          class="logo">
+      </a>
+
+      <div class="system-name">Design System</div>
+      <div class="version">Version 1.0.0 · Prototype</div>
+
+      <nav aria-label="Documentation navigation">
+
+        <div>
+          <div class="nav-heading">Getting started</div>
+          <a href="#overview">Overview</a>
+          <a href="#architecture">Architecture</a>
+          <a href="#playground">Token playground</a>
+        </div>
+
+        <div>
+          <div class="nav-heading">Foundations</div>
+          <a href="#colors">Color</a>
+          <a href="#typography">Typography</a>
+          <a href="#spacing">Spacing</a>
+        </div>
+
+        <div>
+          <div class="nav-heading">Components</div>
+          <a href="#buttons">Buttons</a>
+          <a href="#cards">Cards</a>
+          <a href="#forms">Form elements</a>
+          <a href="#feedback">Feedback</a>
+          <a href="#accordions">Accordions</a>
+          <a href="#tabs">Tabs</a>
+          <a href="#data">Data display</a>
+          <a href="#states">Interface states</a>
+        </div>
+
+        <div>
+          <div class="nav-heading">Resources</div>
+          <a href="#accessibility">Accessibility</a>
+          <a href="tokens.json" download>Download JSON</a>
+          <a href="tokens.css" download>Download CSS</a>
+          <a href="https://github.com/kcapuchino/web-development-showcase/tree/main/design-system">
+            Source code
+          </a>
+          <a href="../">Technical showcase</a>
+        </div>
+
+      </nav>
+
+    </aside>
+
+    <!-- MAIN DOCUMENTATION -->
+
+    <main id="main" class="docs-main" tabindex="-1">
+
+      <div class="toolbar">
+
+        <span class="eyebrow">
+          KC / Digital Experience
+        </span>
+
+        <button
+          class="kc-button kc-button--secondary"
+          id="theme-toggle"
+          type="button"
+          aria-pressed="false">
+          Dark mode
+        </button>
+
+      </div>
+
+      <!-- OVERVIEW -->
+
+      <section class="hero" id="overview">
+
+        <div class="eyebrow">
+          Foundations · Components · Systems
+        </div>
+
+        <h1>
+          Designed with purpose.
+          <em>Built for consistency.</em>
+        </h1>
+
+        <p>
+          A reusable design system exploring the
+          intersection of visual design, accessibility,
+          component architecture and front-end development.
+        </p>
+
+        <div class="kc-cluster">
+
+          <a href="#playground" class="kc-button">
+            Explore the playground
+          </a>
+
+          <a href="tokens.json"
+            class="kc-button kc-button--secondary"
+            download>
+            Download tokens
+          </a>
+
+        </div>
+
+      </section>
+
+      <!-- ARCHITECTURE -->
+
+      <section class="docs-section" id="architecture">
+
+        <span class="section-number">01 / Architecture</span>
+
+        <h2>One system. Shared decisions.</h2>
+
+        <p class="section-description">
+          Design tokens separate visual decisions
+          from component implementation, allowing
+          consistent experiences across interfaces.
+        </p>
+
+        <div class="kc-grid">
+
+          <article class="kc-card">
+            <span class="eyebrow">Layer 01</span>
+            <h3 class="kc-card__title">Primitive tokens</h3>
+            <p class="kc-card__description">
+              Raw values such as colors, dimensions
+              and typography.
+            </p>
+            <code>--green-500</code>
+          </article>
+
+          <article class="kc-card">
+            <span class="eyebrow">Layer 02</span>
+            <h3 class="kc-card__title">Semantic tokens</h3>
+            <p class="kc-card__description">
+              Purpose-driven aliases that communicate
+              how a value should be used.
+            </p>
+            <code>--color-primary</code>
+          </article>
+
+          <article class="kc-card">
+            <span class="eyebrow">Layer 03</span>
+            <h3 class="kc-card__title">Component tokens</h3>
+            <p class="kc-card__description">
+              Context-specific values that control
+              individual component appearance.
+            </p>
+            <code>--button-bg</code>
+          </article>
+
+        </div>
+
+      </section>
+
+      <!-- INTERACTIVE PLAYGROUND -->
+
+      <section class="docs-section" id="playground">
+
+        <span class="section-number">02 / Experiment</span>
+
+        <h2>Design token playground</h2>
+
+        <p class="section-description">
+          Modify shared design decisions and see how
+          connected components respond in real time.
+        </p>
+
+        <div class="preview playground">
+
+          <div class="playground-controls">
+
+            <div class="kc-field">
+
+              <span class="kc-label" id="accent-label">
+                Primary color
+              </span>
+
+              <div class="color-options"
+                role="group"
+                aria-labelledby="accent-label">
+
+                <button type="button"
+                  class="color-option"
+                  style="background:#536344"
+                  data-color="#536344"
+                  data-hover="#394830"
+                  aria-label="Forest green"
+                  aria-pressed="true">
+                </button>
+
+                <button type="button"
+                  class="color-option"
+                  style="background:#345d8c"
+                  data-color="#345d8c"
+                  data-hover="#24466e"
+                  aria-label="Slate blue"
+                  aria-pressed="false">
+                </button>
+
+                <button type="button"
+                  class="color-option"
+                  style="background:#87576c"
+                  data-color="#87576c"
+                  data-hover="#684052"
+                  aria-label="Muted plum"
+                  aria-pressed="false">
+                </button>
+
+                <button type="button"
+                  class="color-option"
+                  style="background:#96602e"
+                  data-color="#96602e"
+                  data-hover="#75471f"
+                  aria-label="Warm bronze"
+                  aria-pressed="false">
+                </button>
+
+              </div>
+
+            </div>
+
+            <div class="kc-field">
+
+              <label class="kc-label" for="radius">
+                Corner radius:
+                <output id="radius-value">4px</output>
+              </label>
+
+              <input type="range"
+                id="radius"
+                min="0" max="24" step="2" value="4">
+
+            </div>
+
+            <div class="kc-field">
+
+              <label class="kc-label" for="density">
+                Component spacing
+              </label>
+
+              <select class="kc-select" id="density">
+                <option value="compact">Compact</option>
+                <option value="comfortable" selected>
+                  Comfortable
+                </option>
+                <option value="spacious">Spacious</option>
+              </select>
+
+            </div>
+
+            <button type="button"
+              class="kc-button kc-button--secondary"
+              id="reset-tokens">
+              Reset tokens
+            </button>
+
+          </div>
+
+          <div class="playground-preview" id="live-preview">
+
+            <article class="kc-card">
+
+              <span class="kc-badge kc-badge--success">
+                Available
+              </span>
+
+              <h3 class="kc-card__title">
+                Reusable component
+              </h3>
+
+              <p class="kc-card__description">
+                Shared tokens create a consistent
+                visual language while allowing
+                flexible content.
+              </p>
+
+              <div class="kc-cluster">
+                <button type="button" class="kc-button">
+                  Primary
+                </button>
+
+                <button type="button"
+                  class="kc-button kc-button--secondary">
+                  Secondary
+                </button>
+              </div>
+
+            </article>
+
+            <div class="kc-field">
+              <label class="kc-label" for="preview-input">
+                Project name
+              </label>
+              <input class="kc-input"
+                id="preview-input"
+                placeholder="Enter project name">
+            </div>
+
+            <p style="margin-top:16px;">
+              Project completion
+            </p>
+
+            <progress class="kc-progress"
+              value="65" max="100"
+              aria-label="Project completion: 65 percent">
+            </progress>
+
+          </div>
+
+        </div>
+
+        <div class="code-block">
+
+          <div class="code-toolbar">
+            <span>Generated CSS</span>
+            <button type="button" class="copy-button"
+              data-copy="generated-tokens">
+              Copy
+            </button>
+          </div>
+
+          <pre><code id="generated-tokens"
+            class="generated-code"></code></pre>
+
+        </div>
+
+      </section>
+
+      <!-- COLOR FOUNDATIONS -->
+
+      <section class="docs-section" id="colors">
+
+        <span class="section-number">03 / Foundations</span>
+
+        <h2>Color</h2>
+
+        <p class="section-description">
+          A restrained brand palette supported by
+          semantic colors for interface feedback.
+        </p>
+
+        <h3>Brand colors</h3>
+
+        <div class="swatch-grid" id="brand-swatches"></div>
+
+        <h3>Neutral colors</h3>
+
+        <div class="swatch-grid" id="neutral-swatches"></div>
+
+        <h3>Functional colors</h3>
+
+        <div class="swatch-grid" id="functional-swatches"></div>
+
+      </section>
+
+      <!-- TYPOGRAPHY -->
+
+      <section class="docs-section" id="typography">
+
+        <span class="section-number">04 / Foundations</span>
+
+        <h2>Typography</h2>
+
+        <p class="section-description">
+          A flexible typographic scale combining
+          functional sans-serif typography with
+          expressive editorial serif accents.
+        </p>
+
+        <div class="preview">
+
+          <div class="type-row">
+            <span style="font-size:var(--font-size-5xl);
+              line-height:1.1; font-weight:700;">
+              Display
+            </span>
+            <span class="type-label">48px / 3rem</span>
+          </div>
+
+          <div class="type-row">
+            <span style="font-size:var(--font-size-4xl);
+              font-weight:600;">
+              Heading 1
+            </span>
+            <span class="type-label">40px / 2.5rem</span>
+          </div>
+
+          <div class="type-row">
+            <span style="font-size:var(--font-size-3xl);
+              font-weight:600;">
+              Heading 2
+            </span>
+            <span class="type-label">32px / 2rem</span>
+          </div>
+
+          <div class="type-row">
+            <span style="font-size:var(--font-size-xl);
+              font-weight:600;">
+              Heading 3
+            </span>
+            <span class="type-label">20px / 1.25rem</span>
+          </div>
+
+          <div class="type-row">
+            <span>Body text</span>
+            <span class="type-label">16px / 1rem</span>
+          </div>
+
+          <div class="type-row">
+            <span style="font-size:var(--font-size-sm);">
+              Supporting text
+            </span>
+            <span class="type-label">14px / 0.875rem</span>
+          </div>
+
+          <div class="type-row">
+            <span style="font-family:var(--font-serif);
+              font-style:italic;
+              font-size:var(--font-size-3xl);
+              color:var(--color-primary);">
+              Beautifully simple.
+            </span>
+            <span class="type-label">Editorial serif</span>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- SPACING -->
+
+      <section class="docs-section" id="spacing">
+
+        <span class="section-number">05 / Foundations</span>
+
+        <h2>Spacing</h2>
+
+        <p class="section-description">
+          A four-pixel base scale creates consistent
+          rhythm and predictable relationships
+          between interface elements.
+        </p>
+
+        <div class="preview" id="spacing-preview"></div>
+
+      </section>
+
+      <!-- BUTTONS -->
+
+      <section class="docs-section" id="buttons">
+
+        <span class="section-number">06 / Components</span>
+
+        <h2>Buttons</h2>
+
+        <p class="section-description">
+          Communicate action hierarchy through
+          consistent variants, sizing and interaction states.
+        </p>
+
+        <div class="preview kc-stack">
+
+          <h3>Variants</h3>
+
+          <div class="kc-cluster">
+            <button class="kc-button">Primary</button>
+            <button class="kc-button kc-button--secondary">
+              Secondary
+            </button>
+            <button class="kc-button kc-button--ghost">
+              Ghost
+            </button>
+            <button class="kc-button kc-button--danger">
+              Destructive
+            </button>
+            <button class="kc-button" disabled>
+              Disabled
+            </button>
+          </div>
+
+          <h3>Sizes</h3>
+
+          <div class="kc-cluster">
+            <button class="kc-button kc-button--small">
+              Small
+            </button>
+            <button class="kc-button">Default</button>
+            <button class="kc-button kc-button--large">
+              Large
+            </button>
+          </div>
+
+        </div>
+
+        <div class="code-block">
+          <div class="code-toolbar">
+            <span>HTML</span>
+            <button class="copy-button"
+              data-copy="button-code">Copy</button>
+          </div>
+
+          <pre><code id="button-code">&lt;button class="kc-button"&gt;
+  Primary action
+&lt;/button&gt;
+
+&lt;button class="kc-button kc-button--secondary"&gt;
+  Secondary action
+&lt;/button&gt;</code></pre>
+        </div>
+
+      </section>
+
+      <!-- CARDS -->
+
+      <section class="docs-section" id="cards">
+
+        <span class="section-number">07 / Components</span>
+
+        <h2>Cards</h2>
+
+        <p class="section-description">
+          Flexible content containers with consistent
+          spacing, hierarchy and surface treatments.
+        </p>
+
+        <div class="kc-grid">
+
+          <article class="kc-card">
+            <span class="eyebrow">Default</span>
+            <h3 class="kc-card__title">Content card</h3>
+            <p class="kc-card__description">
+              A standard container for related information.
+            </p>
+          </article>
+
+          <article class="kc-card kc-card--elevated">
+            <span class="eyebrow">Elevated</span>
+            <h3 class="kc-card__title">Featured content</h3>
+            <p class="kc-card__description">
+              Additional elevation for visual emphasis.
+            </p>
+          </article>
+
+          <article class="kc-card kc-card--interactive">
+            <span class="eyebrow">Interactive</span>
+            <h3 class="kc-card__title">Explore more</h3>
+            <p class="kc-card__description">
+              Hover to preview the interaction state.
+            </p>
+            <div class="kc-card__footer">
+              <a href="#architecture">View architecture</a>
+            </div>
+          </article>
+
+        </div>
+
+      </section>
+
+      <!-- FORM ELEMENTS -->
+
+      <section class="docs-section" id="forms">
+
+        <span class="section-number">08 / Components</span>
+
+        <h2>Form elements</h2>
+
+        <p class="section-description">
+          Inputs designed with clear labels, visible
+          focus indicators and meaningful error states.
+        </p>
+
+        <div class="preview kc-grid">
+
+          <div class="kc-stack">
+
+            <div class="kc-field">
+              <label class="kc-label" for="email">
+                Email address
+              </label>
+              <input type="email" class="kc-input"
+                id="email" placeholder="name@example.com"
+                aria-describedby="email-helper">
+              <p class="kc-helper" id="email-helper">
+                Enter your preferred email address.
+              </p>
+            </div>
+
+            <div class="kc-field">
+              <label class="kc-label" for="invalid-email">
+                Email with validation error
+              </label>
+              <input type="email" class="kc-input"
+                id="invalid-email" value="name@"
+                aria-invalid="true"
+                aria-describedby="email-error">
+              <p class="kc-error-message" id="email-error">
+                Enter a valid email address.
+              </p>
+            </div>
+
+            <div class="kc-field">
+              <label class="kc-label" for="disabled-field">
+                Disabled field
+              </label>
+              <input class="kc-input" id="disabled-field"
+                value="Unavailable" disabled>
+            </div>
+
+          </div>
+
+          <div class="kc-stack">
+
+            <div class="kc-field">
+              <label class="kc-label" for="category">
+                Category
+              </label>
+              <select class="kc-select" id="category">
+                <option>Digital experience</option>
+                <option>Accessibility</option>
+                <option>Design systems</option>
+              </select>
+            </div>
+
+            <div class="kc-field">
+              <label class="kc-label" for="comments">
+                Comments
+              </label>
+              <textarea class="kc-textarea" id="comments"
+                placeholder="Enter your feedback"></textarea>
+            </div>
+
+            <label class="kc-checkbox">
+              <input type="checkbox" checked>
+              Enable notifications
+            </label>
+
+            <fieldset style="border:0; padding:0; margin:0;">
+              <legend class="kc-label">Display preference</legend>
+
+              <label class="kc-radio">
+                <input type="radio" name="display" checked>
+                Standard
+              </label>
+
+              <label class="kc-radio">
+                <input type="radio" name="display">
+                Compact
+              </label>
+            </fieldset>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- FEEDBACK -->
+
+      <section class="docs-section" id="feedback">
+
+        <span class="section-number">09 / Components</span>
+
+        <h2>Feedback and status</h2>
+
+        <p class="section-description">
+          Communicate system status through
+          descriptive language and semantic colors.
+        </p>
+
+        <div class="preview kc-stack">
+
+          <h3>Status badges</h3>
+
+          <div class="kc-cluster">
+            <span class="kc-badge">Default</span>
+            <span class="kc-badge kc-badge--success">
+              Completed
+            </span>
+            <span class="kc-badge kc-badge--warning">
+              Needs review
+            </span>
+            <span class="kc-badge kc-badge--error">
+              Failed
+            </span>
+            <span class="kc-badge kc-badge--info">
+              In progress
+            </span>
+          </div>
+
+          <h3>Alerts</h3>
+
+          <div class="kc-alert kc-alert--success">
+            <strong class="kc-alert__title">
+              Changes saved
+            </strong>
+            <p>Your changes have been saved successfully.</p>
+          </div>
+
+          <div class="kc-alert kc-alert--warning">
+            <strong class="kc-alert__title">
+              Review required
+            </strong>
+            <p>Some items require additional attention.</p>
+          </div>
+
+          <div class="kc-alert kc-alert--error">
+            <strong class="kc-alert__title">
+              Unable to save
+            </strong>
+            <p>Check your connection and try again.</p>
+          </div>
+
+          <div class="kc-alert">
+            <strong class="kc-alert__title">
+              System update
+            </strong>
+            <p>New features are available.</p>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- ACCORDIONS -->
+
+      <section class="docs-section" id="accordions">
+
+        <span class="section-number">10 / Components</span>
+
+        <h2>Accordions</h2>
+
+        <p class="section-description">
+          Progressive disclosure using native HTML
+          interaction and keyboard support.
+        </p>
+
+        <div class="preview">
+
+          <details class="kc-accordion">
+
+            <summary>
+              What are design tokens?
+              <span class="kc-accordion__indicator"
+                aria-hidden="true">+</span>
+            </summary>
+
+            <div class="kc-accordion__content">
+              Design tokens represent reusable visual
+              decisions such as color, spacing and typography.
+            </div>
+
+          </details>
+
+          <details class="kc-accordion">
+
+            <summary>
+              Why use semantic tokens?
+              <span class="kc-accordion__indicator"
+                aria-hidden="true">+</span>
+            </summary>
+
+            <div class="kc-accordion__content">
+              Semantic tokens describe purpose rather
+              than appearance, making themes easier to maintain.
+            </div>
+
+          </details>
+
+        </div>
+
+      </section>
+
+      <!-- TABS -->
+
+      <section class="docs-section" id="tabs">
+
+        <span class="section-number">11 / Components</span>
+
+        <h2>Tabs</h2>
+
+        <p class="section-description">
+          Organize related information into
+          keyboard-accessible content panels.
+        </p>
+
+        <div class="preview">
+
+          <div class="kc-tabs" role="tablist"
+            aria-label="Design system information">
+
+            <button class="kc-tab"
+              role="tab"
+              id="tab-overview"
+              aria-selected="true"
+              aria-controls="panel-overview"
+              tabindex="0">
+              Overview
+            </button>
+
+            <button class="kc-tab"
+              role="tab"
+              id="tab-usage"
+              aria-selected="false"
+              aria-controls="panel-usage"
+              tabindex="-1">
+              Usage
+            </button>
+
+            <button class="kc-tab"
+              role="tab"
+              id="tab-guidelines"
+              aria-selected="false"
+              aria-controls="panel-guidelines"
+              tabindex="-1">
+              Guidelines
+            </button>
+
+          </div>
+
+          <div class="kc-tab-panel"
+            role="tabpanel"
+            id="panel-overview"
+            aria-labelledby="tab-overview"
+            tabindex="0">
+            Reusable components create consistent experiences.
+          </div>
+
+          <div class="kc-tab-panel"
+            role="tabpanel"
+            id="panel-usage"
+            aria-labelledby="tab-usage"
+            tabindex="0" hidden>
+            Import tokens.css followed by components.css.
+          </div>
+
+          <div class="kc-tab-panel"
+            role="tabpanel"
+            id="panel-guidelines"
+            aria-labelledby="tab-guidelines"
+            tabindex="0" hidden>
+            Use arrow keys, Home and End to navigate tabs.
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- DATA DISPLAY -->
+
+      <section class="docs-section" id="data">
+
+        <span class="section-number">12 / Components</span>
+
+        <h2>Data display</h2>
+
+        <p class="section-description">
+          Present complex information through
+          clear metrics, tables and progress indicators.
+        </p>
+
+        <div class="kc-grid">
+
+          <div class="kc-metric">
+            <span class="kc-metric__label">
+              Accessibility score
+            </span>
+            <strong class="kc-metric__value">88.6</strong>
+            <span class="kc-metric__change">
+              +28.2 points
+            </span>
+          </div>
+
+          <div class="kc-metric">
+            <span class="kc-metric__label">
+              User retention
+            </span>
+            <strong class="kc-metric__value">25.9%</strong>
+            <span class="kc-metric__change">
+              Relative growth
+            </span>
+          </div>
+
+          <div class="kc-metric">
+            <span class="kc-metric__label">
+              Pages reviewed
+            </span>
+            <strong class="kc-metric__value">248</strong>
+            <span class="kc-metric__change">
+              Sample total
+            </span>
+          </div>
+
+        </div>
+
+        <h3>Data table</h3>
+
+        <div class="kc-table-wrapper"
+          role="region"
+          aria-label="Sample audit results"
+          tabindex="0">
+
+          <table class="kc-table">
+
+            <caption>Illustrative website audit data</caption>
+
+            <thead>
+              <tr>
+                <th scope="col">Page</th>
+                <th scope="col">Score</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr>
+                <td>Homepage</td>
+                <td>96</td>
+                <td>
+                  <span class="kc-badge kc-badge--success">
+                    Passed
+                  </span>
+                </td>
+              </tr>
+
+              <tr>
+                <td>Resources</td>
+                <td>78</td>
+                <td>
+                  <span class="kc-badge kc-badge--warning">
+                    Needs review
+                  </span>
+                </td>
+              </tr>
+
+              <tr>
+                <td>Contact</td>
+                <td>92</td>
+                <td>
+                  <span class="kc-badge kc-badge--success">
+                    Passed
+                  </span>
+                </td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+        <h3>Progress</h3>
+
+        <div class="preview kc-stack">
+
+          <label for="progress-demo">
+            Completion: <output id="progress-value">65%</output>
+          </label>
+
+          <progress class="kc-progress"
+            id="progress-demo"
+            value="65" max="100">
+          </progress>
+
+          <label class="kc-label" for="progress-slider">
+            Adjust completion
+          </label>
+
+          <input type="range"
+            id="progress-slider"
+            min="0" max="100" value="65">
+
+        </div>
+
+      </section>
+
+      <!-- INTERFACE STATES -->
+
+      <section class="docs-section" id="states">
+
+        <span class="section-number">13 / Components</span>
+
+        <h2>Interface states</h2>
+
+        <p class="section-description">
+          Provide meaningful feedback while content
+          loads or when information is unavailable.
+        </p>
+
+        <div class="kc-grid">
+
+          <div class="kc-card">
+
+            <h3 class="kc-card__title">Loading state</h3>
+
+            <div class="kc-cluster" id="loading-demo">
+              <span class="kc-spinner" aria-hidden="true"></span>
+              <span role="status">Loading content...</span>
+            </div>
+
+            <div class="kc-stack" id="skeleton-demo"
+              aria-hidden="true">
+
+              <div class="kc-skeleton"
+                style="height:100px;"></div>
+
+              <div class="kc-skeleton"
+                style="width:80%;"></div>
+
+              <div class="kc-skeleton"
+                style="width:55%;"></div>
+
+            </div>
+
+            <button type="button"
+              class="kc-button kc-button--secondary"
+              id="loading-toggle"
+              aria-pressed="false">
+              Pause animation
+            </button>
+
+          </div>
+
+          <div class="kc-empty-state">
+
+            <h3>No results found</h3>
+
+            <p>
+              Try adjusting your filters or
+              changing your search criteria.
+            </p>
+
+            <a href="#forms" class="kc-button">
+              Explore form controls
+            </a>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- ACCESSIBILITY -->
+
+      <section class="docs-section" id="accessibility">
+
+        <span class="section-number">14 / Guidelines</span>
+
+        <h2>Accessibility by design</h2>
+
+        <p class="section-description">
+          Accessibility is a foundational design
+          consideration, not an additional component.
+        </p>
+
+        <div class="kc-grid">
+
+          <article class="kc-card">
+            <h3 class="kc-card__title">Keyboard interaction</h3>
+            <p class="kc-card__description">
+              Native controls, visible focus indicators
+              and logical navigation order.
+            </p>
+          </article>
+
+          <article class="kc-card">
+            <h3 class="kc-card__title">Semantic structure</h3>
+            <p class="kc-card__description">
+              Meaningful headings, labels, landmarks
+              and native HTML elements.
+            </p>
+          </article>
+
+          <article class="kc-card">
+            <h3 class="kc-card__title">Reduced motion</h3>
+            <p class="kc-card__description">
+              Motion preferences are respected through
+              CSS media queries and shared duration tokens.
+            </p>
+          </article>
+
+          <article class="kc-card">
+            <h3 class="kc-card__title">Color and contrast</h3>
+            <p class="kc-card__description">
+              Semantic color combinations and descriptive
+              text support understandable interface states.
+            </p>
+          </article>
+
+        </div>
+
+        <div class="kc-alert" style="margin-top:24px;">
+          <strong class="kc-alert__title">
+            Accessibility testing
+          </strong>
+          <p>
+            This system is an evolving prototype.
+            Full WCAG conformance has not been independently
+            verified. Components require testing in their
+            intended implementation contexts.
+          </p>
+        </div>
+
+      </section>
+
+      <footer class="footer">
+
+        <p>
+          KC Design System · Version 1.0.0
+        </p>
+
+        <p>
+          An AI-assisted independent exploration of
+          design systems and component architecture.
+        </p>
+
+        <div class="kc-cluster">
+          <a href="../">Technical showcase</a>
+          <a href="https://kimbercapuchino.com/">
+            Professional portfolio
+          </a>
+          <a href="https://github.com/kcapuchino">
+            GitHub
+          </a>
+        </div>
+
+      </footer>
+
+    </main>
+
+  </div>
+
+  <div id="copy-status" class="kc-sr-only"
+    role="status"></div>
+
+  <script>
+
+    /* ==========================================
+       THEME MANAGEMENT
+       ========================================== */
+
+    const root = document.documentElement;
+    const themeToggle = document.getElementById("theme-toggle");
+
+    function setTheme(theme) {
+      root.dataset.theme = theme;
+
+      themeToggle.textContent =
+        theme === "dark" ? "Light mode" : "Dark mode";
+
+      themeToggle.setAttribute(
+        "aria-pressed",
+        String(theme === "dark")
+      );
+
+      try {
+        localStorage.setItem("kc-theme", theme);
+      } catch (error) {
+        // Theme remains functional without storage.
+      }
+    }
+
+    let savedTheme = "light";
+
+    try {
+      savedTheme = localStorage.getItem("kc-theme") || "light";
+    } catch (error) {
+      // Use the default theme.
+    }
+
+    setTheme(savedTheme === "dark" ? "dark" : "light");
+
+    themeToggle.addEventListener("click", () => {
+      setTheme(
+        root.dataset.theme === "dark" ? "light" : "dark"
+      );
+    });
+
+
+    /* ==========================================
+       TOKEN PLAYGROUND
+       ========================================== */
+
+    const preview = document.getElementById("live-preview");
+    const radius = document.getElementById("radius");
+    const radiusValue = document.getElementById("radius-value");
+    const density = document.getElementById("density");
+
+    const generatedTokens =
+      document.getElementById("generated-tokens");
+
+    const colorOptions =
+      document.querySelectorAll(".color-option");
+
+    let primaryColor = "#536344";
+    let hoverColor = "#394830";
+
+    const spacingOptions = {
+      compact: "1rem",
+      comfortable: "1.5rem",
+      spacious: "2rem"
+    };
+
+    function updatePlayground() {
+
+      const spacing = spacingOptions[density.value];
+
+      preview.style.setProperty(
+        "--color-primary", primaryColor
+      );
+
+      preview.style.setProperty(
+        "--color-primary-hover", hoverColor
+      );
+
+      preview.style.setProperty(
+        "--color-on-primary", "#ffffff"
+      );
+
+      preview.style.setProperty(
+        "--radius-component", `${radius.value}px`
+      );
+
+      preview.style.setProperty("--space-6", spacing);
+
+      // Preserve contrast in the dark-theme preview.
+      preview.style.setProperty(
+        "--color-background", "#f3f1e9"
+      );
+
+      preview.style.setProperty(
+        "--color-surface", "#ffffff"
+      );
+
+      preview.style.setProperty(
+        "--color-text", "#202720"
+      );
+
+      preview.style.setProperty(
+        "--color-text-secondary", "#40453e"
+      );
+
+      preview.style.setProperty(
+        "--color-surface-muted", "#dfe5d8"
+      );
+
+      preview.style.setProperty(
+        "--color-input-border", "#73776f"
+      );
+
+      preview.style.setProperty(
+        "--color-focus", primaryColor
+      );
+
+      preview.style.setProperty("color-scheme", "light");
+
+      radiusValue.textContent = `${radius.value}px`;
+
+      generatedTokens.textContent =
+`:root {
+  --color-primary: ${primaryColor};
+  --color-primary-hover: ${hoverColor};
+  --color-on-primary: #ffffff;
+  --radius-component: ${radius.value}px;
+  --space-6: ${spacing};
+}`;
+
+    }
+
+    colorOptions.forEach(button => {
+
+      button.addEventListener("click", () => {
+
+        colorOptions.forEach(option => {
+          option.setAttribute("aria-pressed", "false");
+        });
+
+        button.setAttribute("aria-pressed", "true");
+
+        primaryColor = button.dataset.color;
+        hoverColor = button.dataset.hover;
+
+        updatePlayground();
+
+      });
+
+    });
+
+    radius.addEventListener("input", updatePlayground);
+    density.addEventListener("change", updatePlayground);
+
+    document.getElementById("reset-tokens")
+      .addEventListener("click", () => {
+
+        primaryColor = "#536344";
+        hoverColor = "#394830";
+
+        radius.value = 4;
+        density.value = "comfortable";
+
+        colorOptions.forEach((button, index) => {
+          button.setAttribute(
+            "aria-pressed", String(index === 0)
+          );
+        });
+
+        updatePlayground();
+
+      });
+
+    updatePlayground();
+
+
+    /* ==========================================
+       COLOR DOCUMENTATION
+       ========================================== */
+
+    function renderSwatches(containerId, colors) {
+
+      const container = document.getElementById(containerId);
+
+      colors.forEach(([name, token]) => {
+
+        const value = getComputedStyle(root)
+          .getPropertyValue(token).trim();
+
+        const swatch = document.createElement("div");
+        swatch.className = "swatch";
+
+        const color = document.createElement("div");
+        color.className = "swatch-color";
+        color.style.background = `var(${token})`;
+        color.setAttribute("aria-hidden", "true");
+
+        const info = document.createElement("div");
+        info.className = "swatch-info";
+
+        const label = document.createElement("strong");
+        label.textContent = name;
+
+        const hex = document.createElement("code");
+        hex.textContent = value;
+
+        info.append(label, hex);
+        swatch.append(color, info);
+        container.appendChild(swatch);
+
+      });
+
+    }
+
+    renderSwatches("brand-swatches", [
+      ["Green 100", "--green-100"],
+      ["Green 300", "--green-300"],
+      ["Green 500", "--green-500"],
+      ["Green 700", "--green-700"],
+      ["Green 900", "--green-900"],
+      ["Gold 500", "--gold-500"]
+    ]);
+
+    renderSwatches("neutral-swatches", [
+      ["Neutral 0", "--neutral-0"],
+      ["Neutral 50", "--neutral-50"],
+      ["Neutral 100", "--neutral-100"],
+      ["Neutral 300", "--neutral-300"],
+      ["Neutral 500", "--neutral-500"],
+      ["Neutral 700", "--neutral-700"],
+      ["Neutral 900", "--neutral-900"]
+    ]);
+
+    renderSwatches("functional-swatches", [
+      ["Success", "--green-700"],
+      ["Error", "--red-700"],
+      ["Warning", "--amber-700"],
+      ["Information", "--blue-700"]
+    ]);
+
+
+    /* ==========================================
+       SPACING DOCUMENTATION
+       ========================================== */
+
+    const spacingPreview =
+      document.getElementById("spacing-preview");
+
+    [1, 2, 3, 4, 6, 8, 12, 16, 24].forEach(unit => {
+
+      const row = document.createElement("div");
+      row.className = "spacing-row";
+
+      const label = document.createElement("span");
+      label.textContent = `Space ${unit} / ${unit * 4}px`;
+
+      const bar = document.createElement("div");
+      bar.className = "spacing-bar";
+      bar.style.width = `var(--space-${unit})`;
+      bar.setAttribute("aria-hidden", "true");
+
+      row.append(label, bar);
+      spacingPreview.appendChild(row);
+
+    });
+
+
+    /* ==========================================
+       ACCESSIBLE TAB INTERACTION
+       ========================================== */
+
+    document.querySelectorAll('[role="tablist"]')
+      .forEach(tablist => {
+
+        const tabs = Array.from(
+          tablist.querySelectorAll('[role="tab"]')
+        );
+
+        function activateTab(selectedTab) {
+
+          tabs.forEach(tab => {
+
+            const selected = tab === selectedTab;
+
+            tab.setAttribute(
+              "aria-selected", String(selected)
+            );
+
+            tab.tabIndex = selected ? 0 : -1;
+
+            const panel = document.getElementById(
+              tab.getAttribute("aria-controls")
+            );
+
+            panel.hidden = !selected;
+
+          });
+
+          selectedTab.focus();
+
+        }
+
+        tabs.forEach((tab, index) => {
+
+          tab.addEventListener("click", () => {
+            activateTab(tab);
+          });
+
+          tab.addEventListener("keydown", event => {
+
+            let nextIndex;
+
+            switch (event.key) {
+
+              case "ArrowRight":
+                nextIndex = (index + 1) % tabs.length;
+                break;
+
+              case "ArrowLeft":
+                nextIndex =
+                  (index - 1 + tabs.length) % tabs.length;
+                break;
+
+              case "Home":
+                nextIndex = 0;
+                break;
+
+              case "End":
+                nextIndex = tabs.length - 1;
+                break;
+
+              default:
+                return;
+
+            }
+
+            event.preventDefault();
+            activateTab(tabs[nextIndex]);
+
+          });
+
+        });
+
+      });
+
+
+    /* ==========================================
+       INTERACTIVE PROGRESS
+       ========================================== */
+
+    const progressSlider =
+      document.getElementById("progress-slider");
+
+    progressSlider.addEventListener("input", () => {
+
+      document.getElementById("progress-demo").value =
+        progressSlider.value;
+
+      document.getElementById("progress-value").textContent =
+        `${progressSlider.value}%`;
+
+    });
+
+
+    /* ==========================================
+       LOADING ANIMATION CONTROL
+       ========================================== */
+
+    const loadingToggle =
+      document.getElementById("loading-toggle");
+
+    loadingToggle.addEventListener("click", () => {
+
+      const paused =
+        loadingToggle.getAttribute("aria-pressed") === "true";
+
+      document.querySelectorAll(".kc-spinner, .kc-skeleton")
+        .forEach(element => {
+          element.style.animationPlayState =
+            paused ? "running" : "paused";
+        });
+
+      loadingToggle.setAttribute(
+        "aria-pressed", String(!paused)
+      );
+
+      loadingToggle.textContent =
+        paused ? "Pause animation" : "Resume animation";
+
+    });
+
+
+    /* ==========================================
+       COPY CODE
+       ========================================== */
+
+    document.querySelectorAll("[data-copy]")
+      .forEach(button => {
+
+        button.addEventListener("click", async () => {
+
+          const code = document.getElementById(
+            button.dataset.copy
+          ).textContent;
+
+          const status =
+            document.getElementById("copy-status");
+
+          try {
+
+            await navigator.clipboard.writeText(code);
+
+            button.textContent = "Copied!";
+            status.textContent = "Code copied to clipboard.";
+
+            setTimeout(() => {
+              button.textContent = "Copy";
+            }, 1500);
+
+          } catch (error) {
+
+            status.textContent =
+              "Unable to copy automatically. Select the code manually.";
+
+            button.textContent = "Select code manually";
+
+          }
+
+        });
+
+      });
+
+  </script>
+
+</body>
+</html>

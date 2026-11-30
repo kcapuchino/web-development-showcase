@@ -1,0 +1,222 @@
+
+/* ==========================================
+   KC DESIGN SYSTEM
+   Version 1.0
+   ========================================== */
+
+:root {
+
+  /* ==========================
+     PRIMITIVE COLOR TOKENS
+     ========================== */
+
+  --green-100: #dfe5d8;
+  --green-300: #aeb9a6;
+  --green-500: #536344;
+  --green-700: #394830;
+  --green-900: #202720;
+
+  --neutral-0: #ffffff;
+  --neutral-50: #f3f1e9;
+  --neutral-100: #e9e9e5;
+  --neutral-300: #c5cbbd;
+  --neutral-500: #73776f;
+  --neutral-700: #40453e;
+  --neutral-900: #181c18;
+
+  --gold-500: #b9a36b;
+
+  --red-100: #f5dfdf;
+  --red-700: #922e2e;
+
+  --amber-100: #f5e9ce;
+  --amber-700: #79551a;
+
+  --blue-100: #e1ebf5;
+  --blue-700: #345d8c;
+
+
+  /* ==========================
+     SEMANTIC COLOR TOKENS
+     ========================== */
+
+  --color-background: var(--neutral-50);
+  --color-surface: var(--neutral-0);
+  --color-surface-muted: var(--green-100);
+
+  --color-text: var(--green-900);
+  --color-text-secondary: var(--neutral-700);
+
+  --color-primary: var(--green-500);
+  --color-primary-hover: var(--green-700);
+  --color-on-primary: var(--neutral-0);
+
+  --color-accent: var(--gold-500);
+  --color-border: var(--neutral-300);
+  --color-input-border: var(--neutral-500);
+  --color-focus: var(--green-500);
+
+  --color-success: var(--green-700);
+  --color-success-bg: var(--green-100);
+
+  --color-error: var(--red-700);
+  --color-error-bg: var(--red-100);
+
+  --color-warning: var(--amber-700);
+  --color-warning-bg: var(--amber-100);
+
+  --color-info: var(--blue-700);
+  --color-info-bg: var(--blue-100);
+
+
+  /* ==========================
+     TYPOGRAPHY
+     ========================== */
+
+  --font-sans: Arial, Helvetica, sans-serif;
+  --font-serif: Georgia, serif;
+  --font-mono: "SFMono-Regular", Consolas, monospace;
+
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 2rem;
+  --font-size-4xl: 2.5rem;
+  --font-size-5xl: 3rem;
+  --font-size-display: clamp(2.5rem, 6vw, 5rem);
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --line-height-tight: 1.1;
+  --line-height-heading: 1.25;
+  --line-height-body: 1.6;
+
+
+  /* ==========================
+     SPACING SCALE
+     4PX BASE UNIT
+     ========================== */
+
+  --space-0: 0;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+
+
+  /* ==========================
+     BORDER RADIUS
+     ========================== */
+
+  --radius-none: 0;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  --radius-component: var(--radius-sm);
+
+
+  /* ==========================
+     ELEVATION
+     ========================== */
+
+  --shadow-none: none;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.10);
+  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.15);
+
+
+  /* ==========================
+     MOTION
+     ========================== */
+
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --duration-slow: 400ms;
+
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+
+  /* ==========================
+     LAYOUT
+     ========================== */
+
+  --container-sm: 640px;
+  --container-md: 960px;
+  --container-lg: 1200px;
+  --container-xl: 1440px;
+
+  --content-width: 70ch;
+  --control-height: 44px;
+
+}
+
+
+/* ==========================================
+   DARK THEME
+   Semantic overrides
+   ========================================== */
+
+[data-theme="dark"] {
+
+  color-scheme: dark;
+
+  --color-background: #181c18;
+  --color-surface: #252c25;
+  --color-surface-muted: #343c34;
+
+  --color-text: #f3f1e9;
+  --color-text-secondary: #c5cbbd;
+
+  --color-primary: #aeb9a6;
+  --color-primary-hover: #dfe5d8;
+  --color-on-primary: #202720;
+
+  --color-border: #495448;
+  --color-input-border: #aeb9a6;
+  --color-focus: #aeb9a6;
+
+  --color-success: #dfe5d8;
+  --color-success-bg: #34482e;
+
+  --color-error: #ffc1c1;
+  --color-error-bg: #512c2c;
+
+  --color-warning: #f5e9ce;
+  --color-warning-bg: #59451e;
+
+  --color-info: #c4dcf5;
+  --color-info-bg: #263d57;
+
+}
+
+
+/* ==========================================
+   ACCESSIBILITY: REDUCED MOTION
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  :root {
+    --duration-fast: 0ms;
+    --duration-normal: 0ms;
+    --duration-slow: 0ms;
+  }
+
+}
