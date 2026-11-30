@@ -202,6 +202,24 @@
         transform: none;
       }
     }
+
+    .brand-logo {
+  display: block;
+  width: 220px;
+  max-width: 100%;
+  height: auto;
+}
+
+.brand {
+  display: inline-block;
+  text-decoration: none;
+}
+
+@media (max-width: 600px) {
+  .brand-logo {
+    width: 180px;
+  }
+}
   </style>
 </head>
 
@@ -209,7 +227,15 @@
   <div class="container">
 
     <header>
-      <span class="brand">Kimber Capuchino</span>
+      <a href="./" class="brand">
+  <img
+    src="images/KC-Logo-1380x400.png"
+    alt="Kimber Capuchino"
+    width="1380"
+    height="400"
+    class="brand-logo"
+  >
+</a>
 
       <nav aria-label="Main navigation">
         <a href="https://kimbercapuchino.com/">
