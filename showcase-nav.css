@@ -94,3 +94,39 @@
   }
 
 }
+
+
+/* ==========================================
+   NAVIGATION ICONS
+   ========================================== */
+
+.main-nav .external-link::after {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-left: 6px;
+  border-top: 1.5px solid currentColor;
+  border-right: 1.5px solid currentColor;
+  background: linear-gradient(
+    135deg,
+    transparent 43%,
+    currentColor 44%,
+    currentColor 56%,
+    transparent 57%
+  );
+}
+
+/* BACK ARROW */
+
+.main-nav .back-link::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 8px;
+  border-left: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  vertical-align: 1px;
+}
