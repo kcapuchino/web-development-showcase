@@ -541,6 +541,63 @@
         }
 
         }
+
+        /* ==========================================
+   GROUPED RESPONSIVE NAVIGATION
+   ========================================== */
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.nav-internal,
+.nav-external {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.main-nav a {
+  white-space: nowrap;
+}
+
+/* MOBILE NAVIGATION */
+
+@media (max-width: 600px) {
+
+  .main-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    gap: 12px;
+  }
+
+  .nav-internal,
+  .nav-external {
+    width: 100%;
+    gap: 18px;
+  }
+
+  .nav-external {
+    gap: clamp(10px, 4vw, 24px);
+  }
+
+  .main-nav a {
+    font-size: 12px;
+    padding: 8px 0;
+  }
+
+  .brand-logo {
+    width: 180px;
+    height: auto;
+  }
+
+}
   </style>
     </head>
 
@@ -561,25 +618,21 @@
 
     <nav class="main-nav" aria-label="Main navigation">
 
-        <a href="./" aria-current="page">
-            Showcase
-        </a>
+    <div class="nav-internal">
+        <a href="./" aria-current="page">Showcase</a>
+        <a href="./architecture/">Architecture</a>
+    </div>
 
-        <a href="./architecture/">
-            Architecture
-        </a>
+    <div class="nav-external">
+        <a href="https://kimbercapuchino.com/"
+        class="external-link">Portfolio</a>
 
-        <a href="https://kimbercapuchino.com/" class="external-link">
-            Portfolio
-        </a>
+        <a href="https://github.com/kcapuchino"
+        class="external-link">GitHub</a>
 
-        <a href="https://github.com/kcapuchino" class="external-link">
-            GitHub
-        </a>
-
-        <a href="https://www.linkedin.com/in/kimber-capuchino" class="external-link">
-            LinkedIn
-        </a>
+        <a href="https://www.linkedin.com/in/kimber-capuchino"
+        class="external-link">LinkedIn</a>
+    </div>
 
     </nav>
 

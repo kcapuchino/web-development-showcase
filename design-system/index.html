@@ -372,44 +372,193 @@
       }
     }
 
-    @media (max-width: 700px) {
-      .docs-layout {
-        grid-template-columns: 1fr;
-      }
+    /* RESPONSIVE DOCUMENTATION NAVIGATION */
 
-      .sidebar {
+    .mobile-menu-toggle {
+    display: none;
+    }
+
+    .docs-main {
+    min-width: 0;
+    box-sizing: border-box;
+    }
+
+    @media (max-width: 700px) {
+
+    .docs-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .sidebar {
         position: relative;
         height: auto;
+        min-width: 0;
+        padding: 20px;
         border-right: 0;
         border-bottom: 1px solid var(--color-border);
-      }
+    }
 
-      .sidebar nav {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: var(--space-4);
-      }
-
-      .nav-heading {
-        margin-top: var(--space-4);
-      }
-
-      .preview {
-        padding: var(--space-4);
-      }
+    .logo {
+        width: 160px;
+        margin-bottom: 16px;
     }
 
     .back-to-showcase {
-    display: block;
-    margin-bottom: var(--space-6);
-    color: var(--color-primary);
-    font-size: var(--font-size-sm);
-    font-weight: 600;
-    text-decoration: none;
+        margin-bottom: 20px;
     }
 
-    .back-to-showcase:hover {
-    text-decoration: underline;
+    .system-name {
+        font-size: 20px;
+    }
+
+    .mobile-menu-toggle {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        min-height: 44px;
+        margin-top: 20px;
+    }
+
+    .menu-indicator {
+        width: 8px;
+        height: 8px;
+        border-right: 2px solid currentColor;
+        border-bottom: 2px solid currentColor;
+        transform: rotate(45deg);
+    }
+
+    .mobile-menu-toggle[aria-expanded="true"]
+    .menu-indicator {
+        transform: rotate(225deg);
+    }
+
+    .sidebar nav {
+        display: none;
+    }
+
+    .sidebar nav.is-open {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        margin-top: 16px;
+    }
+
+    .sidebar nav a {
+        padding: 10px 0;
+        overflow-wrap: anywhere;
+    }
+
+    .nav-heading {
+        margin-top: 16px;
+    }
+
+    .docs-main {
+        width: 100%;
+        max-width: 100%;
+        padding: 20px;
+    }
+
+    .toolbar {
+        margin-bottom: 24px;
+    }
+
+    .hero h1 {
+        font-size: clamp(28px, 8vw, 40px);
+        line-height: 1.15;
+        overflow-wrap: break-word;
+    }
+
+    .hero p {
+        font-size: 16px;
+        line-height: 1.7;
+    }
+
+    .hero .eyebrow {
+        font-size: 10px;
+        line-height: 1.6;
+    }
+
+    .hero .kc-cluster {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero .kc-button {
+        width: 100%;
+        box-sizing: border-box;
+        white-space: normal;
+        text-align: center;
+    }
+
+    .docs-section {
+        margin-top: 40px;
+        padding-top: 24px;
+        min-width: 0;
+    }
+
+    .docs-section h2 {
+        font-size: clamp(24px, 6vw, 32px);
+        overflow-wrap: break-word;
+    }
+
+    .docs-main .kc-grid,
+    .playground {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .preview,
+    .playground-preview {
+        padding: 16px;
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    .kc-card,
+    .kc-stack,
+    .kc-field,
+    .playground-controls,
+    .code-block {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .kc-cluster {
+        flex-wrap: wrap;
+    }
+
+    .kc-tabs {
+        flex-wrap: wrap;
+    }
+
+    .kc-table-wrapper,
+    pre {
+        max-width: 100%;
+        overflow-x: auto;
+    }
+
+    .spacing-row {
+        grid-template-columns: 100px minmax(0, 1fr);
+    }
+
+    .spacing-bar {
+        max-width: 100%;
+    }
+
+    .swatch-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .kc-input,
+    .kc-select,
+    .kc-textarea {
+        max-width: 100%;
+        min-width: 0;
+        font-size: 16px;
+        box-sizing: border-box;
+    }
+
     }
 
     /* PLAYGROUND THEME CONSISTENCY */
@@ -474,7 +623,18 @@
         <div class="system-name">Design System</div>
         <div class="version">Version 1.0.0 · Prototype</div>
 
-      <nav aria-label="Documentation navigation">
+      <button
+        type="button"
+        class="mobile-menu-toggle kc-button kc-button--secondary"
+        id="mobile-menu-toggle"
+        aria-expanded="false"
+        aria-controls="docs-navigation">
+        <span>Explore components</span>
+        <span class="menu-indicator" aria-hidden="true"></span>
+        </button>
+
+        <nav id="docs-navigation"
+            aria-label="Documentation navigation">
 
   <div>
     <div class="nav-heading">Getting started</div>
