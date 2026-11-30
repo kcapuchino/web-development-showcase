@@ -1,0 +1,407 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Technical Showcase | Kimber Capuchino</title>
+
+  <meta name="description" content="Explore reusable components, interactive demonstrations, and experiments in design, web development, and digital innovation.">
+
+  <style>
+    :root {
+      --background: #f3f1e9;
+      --text: #202720;
+      --accent: #536344;
+      --border: #c5cbbd;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+    }
+
+    .container {
+      width: min(1200px, 90%);
+      margin: auto;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    a {
+      color: var(--accent);
+      text-underline-offset: 4px;
+    }
+
+    a:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 5px;
+    }
+
+    .hero {
+      padding: 80px 0 56px;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 12px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: clamp(42px, 6vw, 80px);
+      line-height: 1.05;
+      letter-spacing: -0.05em;
+      margin: 20px 0;
+    }
+
+    h1 em {
+      display: block;
+      font-family: Georgia, serif;
+      font-weight: normal;
+      color: var(--accent);
+    }
+
+    .hero p {
+      max-width: 680px;
+      font-size: 18px;
+    }
+
+    .section-title {
+      font-size: 14px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 28px;
+      transition: transform 0.2s ease,
+                  box-shadow 0.2s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px #20272012;
+    }
+
+    .project-number {
+      font-family: Georgia, serif;
+      font-size: 36px;
+      color: var(--accent);
+    }
+
+    .project-card h3 {
+      font-size: 23px;
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+      margin: 20px 0 8px;
+    }
+
+    .project-card p {
+      font-size: 15px;
+      margin-bottom: 24px;
+    }
+
+    .technology {
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+
+    .project-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+      margin-top: auto;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .about {
+      margin-top: 64px;
+      padding: 32px 0;
+      border-top: 1px solid var(--border);
+      max-width: 800px;
+    }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding: 32px 0;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    @media (max-width: 900px) {
+      .project-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .project-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 48px 0 32px;
+      }
+
+      .project-card {
+        padding: 24px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .project-card {
+        transition: none;
+      }
+
+      .project-card:hover {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <header>
+      <span class="brand">Kimber Capuchino</span>
+
+      <nav aria-label="Main navigation">
+        <a href="https://kimbercapuchino.com/">
+          Professional portfolio
+        </a>
+      </nav>
+    </header>
+
+    <main>
+
+      <section class="hero">
+        <div class="eyebrow">
+          Design · Strategy · Technology
+        </div>
+
+        <h1>
+          Beyond the design.
+          <em>Exploring through code.</em>
+        </h1>
+
+        <p>
+          A collection of reusable components,
+          interactive demonstrations, and technical
+          experiments exploring the intersection of
+          human-centered design, web technology,
+          automation, and digital innovation.
+        </p>
+      </section>
+
+      <section aria-labelledby="projects-heading">
+
+        <h2 class="section-title" id="projects-heading">
+          Selected technical explorations
+        </h2>
+
+        <div class="project-grid" id="projects"></div>
+
+        <noscript>
+          <p>
+            JavaScript is required to display this gallery.
+            <a href="https://github.com/kcapuchino/web-development-showcase">
+              Browse the examples on GitHub.
+            </a>
+          </p>
+        </noscript>
+
+      </section>
+
+      <section class="about">
+        <h2>About this collection</h2>
+
+        <p>
+          These examples are informed by my professional
+          experience in digital experience design,
+          accessibility, digital communications,
+          analytics, and web development.
+        </p>
+
+        <p>
+          This collection includes AI-assisted
+          demonstrations and independent explorations.
+          Examples use public-safe content and
+          illustrative datasets rather than
+          confidential employer information.
+        </p>
+      </section>
+
+    </main>
+
+    <footer>
+      <span>Kimber Capuchino · Technical Showcase</span>
+
+      <a href="https://github.com/kcapuchino">
+        GitHub
+      </a>
+
+      <a href="https://kimbercapuchino.com/">
+        Portfolio
+      </a>
+    </footer>
+
+  </div>
+
+  <script>
+    const repository =
+      "https://github.com/kcapuchino/web-development-showcase";
+
+    const projects = [
+      {
+        title: "Responsive Design",
+        description: "Fluid typography, flexible layouts, and responsive visual hierarchy.",
+        technology: "HTML · CSS Grid",
+        folder: "responsive-layouts",
+        demo: "responsive-layouts/hero-layout.html"
+      },
+      {
+        title: "Astro Components",
+        description: "Reusable component architecture with typed properties and scoped styling.",
+        technology: "Astro · TypeScript · CSS",
+        folder: "astro-components"
+      },
+      {
+        title: "Digital Accessibility",
+        description: "Inclusive interaction patterns using native semantic HTML.",
+        technology: "HTML · CSS · Accessibility",
+        folder: "accessibility",
+        demo: "accessibility/accessible-accordion.html"
+      },
+      {
+        title: "Email Development",
+        description: "Responsive email layouts designed around email client compatibility.",
+        technology: "HTML · Inline CSS",
+        folder: "email-templates",
+        demo: "email-templates/responsive-newsletter.html"
+      },
+      {
+        title: "Interactive Interfaces",
+        description: "Real-time search, filtering, and dynamic content presentation.",
+        technology: "JavaScript · DOM",
+        folder: "javascript",
+        demo: "javascript/interactive-filter.html"
+      },
+      {
+        title: "Data Visualization",
+        description: "Animated performance dashboards with accessible supporting data.",
+        technology: "JavaScript · CSS · Analytics",
+        folder: "data-visualization",
+        demo: "data-visualization/performance-dashboard.html"
+      },
+      {
+        title: "SEO & Social Sharing",
+        description: "Metadata implementation for search visibility and social previews.",
+        technology: "HTML · Open Graph · SEO",
+        folder: "seo-social-sharing"
+      }
+    ];
+
+    const grid = document.getElementById("projects");
+
+    projects.forEach((project, index) => {
+      const card = document.createElement("article");
+      card.className = "project-card";
+
+      const number = document.createElement("span");
+      number.className = "project-number";
+      number.textContent = String(index + 1).padStart(2, "0");
+      number.setAttribute("aria-hidden", "true");
+
+      const title = document.createElement("h3");
+      title.textContent = project.title;
+
+      const description = document.createElement("p");
+      description.textContent = project.description;
+
+      const technology = document.createElement("div");
+      technology.className = "technology";
+      technology.textContent = project.technology;
+
+      const links = document.createElement("div");
+      links.className = "project-links";
+
+      if (project.demo) {
+        const demo = document.createElement("a");
+        demo.href = project.demo;
+        demo.textContent = "Live demo ↗";
+        demo.setAttribute(
+          "aria-label",
+          `Live demo: ${project.title}`
+        );
+        links.appendChild(demo);
+      }
+
+      const source = document.createElement("a");
+      source.href = `${repository}/tree/main/${project.folder}`;
+      source.textContent = "View source ↗";
+      source.setAttribute(
+        "aria-label",
+        `View source: ${project.title}`
+      );
+
+      links.appendChild(source);
+
+      card.append(
+        number,
+        title,
+        description,
+        technology,
+        links
+      );
+
+      grid.appendChild(card);
+    });
+  </script>
+</body>
+</html>
