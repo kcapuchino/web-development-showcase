@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/svg+xml" href="./favicon.png">
+  <link rel="icon" type="image/png" href="./favicon.png">
 
   <title>Technical Showcase | Kimber Capuchino</title>
 
@@ -524,7 +524,7 @@
       if (project.demo) {
         const demo = document.createElement("a");
         demo.href = project.demo;
-        demo.textContent = "Live demo &#8599;";
+        demo.textContent = "Live demo \u2197";
         demo.setAttribute(
           "aria-label",
           `Live demo: ${project.title}`
@@ -534,7 +534,7 @@
 
       const source = document.createElement("a");
       source.href = `${repository}/tree/main/${project.folder}`;
-      source.textContent = "View source &#8599;";
+      source.textContent = "View source \u2197";
       source.setAttribute(
         "aria-label",
         `View source: ${project.title}`
