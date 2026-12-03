@@ -14,6 +14,8 @@
       href="./favicon-dark.png"
       media="(prefers-color-scheme: dark)">
   <link rel="stylesheet" href="./showcase-nav.css">
+  <link rel="stylesheet" href="./career-evolution/style.css">
+    <script src="./career-evolution/script.js" defer></script>
 
   <title>Technical Showcase | Kimber Capuchino</title>
 
@@ -797,6 +799,73 @@
     </p>
 
   </div>
+
+</section>
+
+<!-- =====================================
+     CAREER EVOLUTION
+===================================== -->
+
+<section class="career-evolution"
+         aria-labelledby="career-heading">
+
+  <div class="eyebrow">
+    Beyond the Code
+  </div>
+
+  <h2 id="career-heading">
+    A career in <em>evolution.</em>
+  </h2>
+
+  <p class="career-intro">
+    Different disciplines. Two decades of creative exploration.
+  </p>
+
+  <div id="career-timeline"
+       class="career-timeline"
+       role="group"
+       aria-label="Explore career milestones">
+  </div>
+
+  <div class="career-content">
+
+    <div class="career-copy" aria-live="polite">
+
+      <span id="career-year"></span>
+
+      <h3 id="career-title"></h3>
+
+      <p id="career-description"></p>
+
+      <div id="career-skills"
+           class="career-skills"></div>
+
+    </div>
+
+    <div id="career-gallery"
+         class="career-gallery">
+    </div>
+
+  </div>
+
+  <p class="career-hint">
+    Select a milestone to explore.
+  </p>
+
+  <dialog id="career-lightbox"
+          aria-label="Archived artwork preview">
+
+    <button id="career-close"
+            type="button"
+            aria-label="Close image preview">
+      &times;
+    </button>
+
+    <img id="career-preview" alt="">
+
+    <p id="career-caption"></p>
+
+  </dialog>
 
 </section>
 
