@@ -163,8 +163,8 @@
 ]
 },
 {
-  year: "Now",
-  period: "Now & Beyond",
+  year: "You Are Here",
+  period: "Now",
   label: "Innovation",
    title: "Designing what's next.",
   description:
@@ -183,6 +183,7 @@
   images: [
     ["website-design.jpg", "Enterprise digital experiences"],
     ["staff-portal-analytics.jpg", "Data-driven digital strategy"],
+
     ["budget-data.jpg", "Complex information visualization"],
     ["sitewise-dashboard.jpg", "AI-assisted software development"]
   ]
