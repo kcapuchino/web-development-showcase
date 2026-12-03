@@ -163,30 +163,30 @@
 ]
 },
 {
-      year: "2023+",
-      period: "2023–Present",
-      label: "Innovation",
-      title: "Making complex things simple.",
-      description:
-        "Today, my work connects enterprise digital experiences, accessibility, strategy, software development and emerging technologies.",
+  year: "2023+",
+  period: "2023–Future",
+  label: "Innovation",
+  title: "Designing what's next.",
+  description:
+    "Bringing together two decades of creative, strategic and technical experience, I'm exploring the intersection of design, software and emerging technologies. My next chapter is focused on building intelligent digital experiences, solving complex problems and turning innovative ideas into meaningful solutions.",
 
-      skills: [
-        "Digital Strategy",
-        "Development",
-        "Accessibility",
-        "AI"
-      ],
+  skills: [
+    "Digital Experience Design",
+    "Creative Technology",
+    "Software Development",
+    "Systems Thinking",
+    "AI Innovation"
+  ],
 
-      folder: "06-digital-innovation",
+  folder: "06-digital-innovation",
 
-      images: [
-    ["website-design.jpg", "Enterprise website design"],
+  images: [
+    ["website-design.jpg", "Enterprise digital experiences"],
     ["staff-portal-analytics.jpg", "Data-driven digital strategy"],
-    ["budget-data.jpg", "Executive information design"],
+    ["budget-data.jpg", "Complex information visualization"],
     ["sitewise-dashboard.jpg", "AI-assisted software development"]
-    ]
-    }
-
+  ]
+}
   ];
 
 
