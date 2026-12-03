@@ -164,7 +164,7 @@
 },
 {
   year: "You Are Here",
-  period: "Now",
+  period: "Now & Beyond",
   label: "Innovation",
    title: "Designing what's next.",
   description:
